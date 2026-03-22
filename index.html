@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>NovaVida — Prefeitura de Nova Lima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ====================== TOKENS ====================== */
+:root {
+  /* Nova Lima purple/blue/pink system */
+  --primary:        #3b2d8f;      /* roxo principal NL */
+  --primary-dark:   #2a1f6e;
+  --primary-mid:    #5b4bc4;
+  --primary-light:  #ede9ff;
+  --primary-pale:   #f5f3ff;
+
+  --accent-blue:    #1e6fc8;
+  --accent-blue-lt: #e0edfb;
+
+  --accent-pink:    #c0398b;
+  --accent-pink-lt: #fce8f4;
+
+  --accent-rose:    #e8185c;
+  --accent-rose-lt: #fde8ef;
+
+  /* Dashboard greens (kept for charts) */
+  --chart-green:    #16a34a;
+  --chart-green-lt: #dcfce7;
+  --chart-teal:     #0d9488;
+  --chart-teal-lt:  #ccfbf1;
+
+  /* Dark footer */
+  --green-dark:     #1c2b22;
+
+  --gold:           #d97706;
+  --gold-light:     #fef3c7;
+
+  --red:            #dc2626;
+  --red-light:      #fee2e2;
+
+  --orange:         #ea580c;
+  --orange-light:   #ffedd5;
+
+  --gray-50:        #f8f7ff;
+  --gray-100:       #f0eef9;
+  --gray-200:       #e0dbf5;
+  --gray-400:       #9d8fd4;
+  --gray-600:       #5e4fa0;
+  --gray-800:       #2a1f6e;
+
+  --white:          #ffffff;
+  --text:           #1a1333;
+  --text2:          #3d3169;
+  --text3:          #8b7dbf;
+  --border:         #d8d2f0;
+
+  --shadow-sm:  0 1px 4px rgba(59,45,143,.07);
+  --shadow:     0 2px 12px rgba(59,45,143,.12);
+  --shadow-lg:  0 8px 32px rgba(59,45,143,.18);
+
+  --r-sm:  8px;
+  --r:     12px;
+  --r-lg:  16px;
+  --r-xl:  20px;
+
+  --display: 'Nunito', sans-serif;
+  --body:    'Open Sans', sans-serif;
+}
+
+/* ====================== RESET ====================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--body);
+  background: var(--gray-100);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: var(--body); cursor: pointer; }
+input, select, textarea { font-family: var(--body); }
+
+/* ====================== ACCESS BAR ====================== */
+.access-bar {
+  background: var(--primary-dark);
+  padding: 5px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; color: rgba(255,255,255,.65); gap: 8px;
+}
+.access-bar a { color: rgba(255,255,255,.65); text-decoration: none; }
+.access-bar a:hover { color: white; }
+.access-links { display: flex; gap: 14px; }
+.access-a11y { display: flex; gap: 6px; }
+.a11y-btn {
+  background: rgba(255,255,255,.1); border: none; color: rgba(255,255,255,.7);
+  padding: 2px 8px; border-radius: 4px; font-size: 11px; cursor: pointer;
+}
+.a11y-btn:hover { background: rgba(255,255,255,.2); color: white; }
+@media(max-width:600px){ .access-links { display:none; } }
+
+/* ====================== HEADER ====================== */
+.site-header {
+  background: linear-gradient(100deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent-blue) 100%);
+  position: sticky; top: 0; z-index: 60;
+  box-shadow: 0 2px 20px rgba(59,45,143,.35);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 16px;
+  height: 62px; display: flex; align-items: center; gap: 12px;
+}
+.logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.logo-badge {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-rose));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-weight: 900; font-size: 14px; color: white;
+  box-shadow: 0 2px 8px rgba(192,57,139,.4);
+  flex-shrink: 0;
+}
+.logo-texts { line-height: 1.2; }
+.logo-main { font-family: var(--display); font-size: 16px; font-weight: 900; color: white; letter-spacing: -.2px; }
+.logo-sub { font-size: 10px; color: rgba(255,255,255,.65); letter-spacing: .06em; }
+.header-spacer { flex: 1; }
+.header-nav { display: flex; gap: 2px; }
+.hnav-btn {
+  background: none; border: none; color: rgba(255,255,255,.8);
+  font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: var(--r-sm); transition: all .15s;
+}
+.hnav-btn:hover, .hnav-btn.active { background: rgba(255,255,255,.15); color: white; }
+.header-user {
+  display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+  background: rgba(255,255,255,.12); border-radius: var(--r); border: 1px solid rgba(255,255,255,.2);
+}
+.user-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-rose));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 11px; font-weight: 800; color: white;
+}
+.user-info { display: flex; flex-direction: column; line-height: 1.2; }
+.user-name { font-size: 12px; font-weight: 700; color: white; }
+.user-role { font-size: 10px; color: rgba(255,255,255,.65); }
+.btn-logout {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.8); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: var(--r-sm);
+}
+.btn-logout:hover { background: rgba(255,255,255,.2); color: white; }
+@media(max-width:768px){ .header-nav { display: none; } .logo-sub { display: none; } }
+
+/* ====================== SCREENS ====================== */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ====================== LGPD ====================== */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(26,19,51,.8);
+  z-index: 200; display: flex; align-items: center; justify-content: center;
+  padding: 16px; backdrop-filter: blur(6px);
+}
+.lgpd-card {
+  background: white; border-radius: var(--r-xl);
+  width: 100%; max-width: 560px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: popIn .25s ease;
+}
+@keyframes popIn { from{opacity:0;transform:scale(.95)} to{opacity:1;transform:scale(1)} }
+.lgpd-top {
+  background: linear-gradient(100deg, var(--primary-dark), var(--primary-mid));
+  padding: 24px 24px 20px; border-radius: var(--r-xl) var(--r-xl) 0 0;
+  display: flex; align-items: center; gap: 14px;
+}
+.lgpd-ico { font-size: 32px; }
+.lgpd-ttl { font-family: var(--display); font-size: 18px; font-weight: 900; color: white; }
+.lgpd-sttl { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 2px; }
+.lgpd-body { padding: 22px 24px; }
+.lgpd-sec { margin-bottom: 18px; }
+.lgpd-sec-h { font-family: var(--display); font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.lgpd-p { font-size: 12px; color: var(--text2); line-height: 1.7; }
+.consent-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--gray-50); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 11px 12px; margin-bottom: 7px;
+  transition: border-color .15s;
+}
+.consent-item:has(input:checked) { border-color: var(--primary-mid); background: var(--primary-pale); }
+.consent-item input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; margin-top: 1px; }
+.consent-label { font-size: 12px; color: var(--text2); line-height: 1.55; }
+.consent-label strong { color: var(--text); }
+.lgpd-foot { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; flex-direction: column; }
+.btn-accept-all {
+  width: 100%; padding: 12px;
+  background: var(--gray-100); color: var(--primary);
+  font-family: var(--display); font-size: 13px; font-weight: 700;
+  border: 1.5px dashed var(--primary-mid); border-radius: var(--r-sm); margin-bottom: 4px;
+}
+.btn-accept-all:hover { background: var(--primary-pale); }
+.btn-accept {
+  flex: 1; padding: 13px;
+  background: linear-gradient(100deg, var(--primary), var(--primary-mid)); color: white;
+  font-family: var(--display); font-size: 14px; font-weight: 800;
+  border: none; border-radius: var(--r); box-shadow: 0 4px 16px rgba(91,75,196,.35);
+}
+.btn-accept:hover { background: linear-gradient(100deg, var(--primary-dark), var(--primary)); }
+
+/* ====================== LOGIN ====================== */
+.login-wrap {
+  min-height: calc(100vh - 100px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px;
+  background: linear-gradient(135deg, var(--gray-100) 0%, #ede9ff 100%);
+}
+.login-card { background: white; border-radius: var(--r-xl); width: 100%; max-width: 420px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.login-top {
+  background: linear-gradient(120deg, var(--primary-dark) 0%, var(--primary) 60%, var(--accent-blue) 100%);
+  padding: 28px 28px 24px; text-align: center;
+}
+.login-logo-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.login-badge {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-rose));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 18px; font-weight: 900; color: white;
+  box-shadow: 0 4px 16px rgba(232,24,92,.4);
+}
+.login-brand { font-family: var(--display); font-size: 22px; font-weight: 900; color: white; }
+.login-brand span { color: rgba(255,255,255,.75); font-size: 13px; font-weight: 400; display: block; }
+.login-body { padding: 24px 24px 28px; }
+.tab-row {
+  display: flex; gap: 4px;
+  background: var(--gray-100); border-radius: var(--r-sm);
+  padding: 4px; margin-bottom: 20px;
+}
+.tab-btn { flex: 1; padding: 9px; border: none; border-radius: var(--r-sm); font-size: 13px; font-weight: 700; color: var(--text3); background: transparent; transition: all .15s; }
+.tab-btn.active { background: white; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 11px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+.form-input {
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-size: 14px; color: var(--text);
+  background: var(--gray-50); outline: none; transition: all .15s;
+}
+.form-input:focus { border-color: var(--primary-mid); background: white; box-shadow: 0 0 0 3px rgba(91,75,196,.1); }
+.btn-login {
+  width: 100%; padding: 14px;
+  background: linear-gradient(100deg, var(--primary), var(--primary-mid)); color: white;
+  font-family: var(--display); font-size: 15px; font-weight: 800;
+  border: none; border-radius: var(--r); transition: all .2s; margin-top: 4px;
+  box-shadow: 0 4px 16px rgba(59,45,143,.3);
+}
+.btn-login:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,45,143,.4); }
+.demo-sep { margin: 18px 0 14px; text-align: center; position: relative; }
+.demo-sep::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--border); }
+.demo-sep span { position: relative; background: white; padding: 0 12px; font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .07em; }
+.demo-row { display: flex; gap: 8px; }
+.demo-btn {
+  flex: 1; padding: 10px;
+  background: var(--gray-50); border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); font-size: 12px; font-weight: 700;
+  color: var(--text2); transition: all .15s; text-align: center;
+}
+.demo-btn:hover { border-color: var(--primary-mid); color: var(--primary); background: var(--primary-pale); }
+
+/* ====================== APP SHELL ====================== */
+#app { display: none; }
+.app-body { max-width: 1200px; margin: 0 auto; padding: 0 16px 80px; }
+
+.sub-nav { background: white; border-bottom: 1px solid var(--border); position: sticky; top: 62px; z-index: 40; box-shadow: var(--shadow-sm); }
+.sub-nav-inner { max-width: 1200px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; }
+.sub-nav-inner::-webkit-scrollbar { display: none; }
+.snav-btn {
+  padding: 14px 18px; font-size: 13px; font-weight: 600;
+  color: var(--text2); background: none; border: none;
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap; transition: all .15s;
+  display: flex; align-items: center; gap: 6px;
+}
+.snav-btn:hover { color: var(--primary); }
+.snav-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.snav-btn .nav-icon { font-size: 15px; }
+
+.mob-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid var(--border); z-index: 50; box-shadow: 0 -4px 20px rgba(0,0,0,.08); }
+.mob-nav-inner { display: flex; }
+.mob-nav-btn { flex: 1; padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; color: var(--text3); font-size: 10px; font-weight: 600; transition: all .15s; }
+.mob-nav-btn .mn-icon { font-size: 20px; }
+.mob-nav-btn.active { color: var(--primary); }
+.mob-nav-btn.active .mn-icon { transform: translateY(-1px); }
+@media(max-width: 768px) { .mob-nav { display: block; } .sub-nav { display: none; } .app-body { padding-bottom: 80px; } }
+
+/* ====================== PAGES ====================== */
+.page { display: none; padding-top: 20px; animation: fadeUp .2s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ====================== COMPONENTS ====================== */
+.section-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.section-title { font-family: var(--display); font-size: 18px; font-weight: 900; color: var(--text); letter-spacing: -.3px; }
+.section-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+.card { background: white; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: all .2s; }
+.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: var(--r-sm); font-size: 13px; font-weight: 700; border: none; transition: all .15s; cursor: pointer; }
+.btn-primary { background: linear-gradient(100deg, var(--primary), var(--primary-mid)); color: white; box-shadow: 0 2px 8px rgba(59,45,143,.25); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(59,45,143,.35); }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary-mid); }
+.btn-outline:hover { background: var(--primary-pale); }
+.btn-ghost { background: var(--gray-100); color: var(--text2); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--primary-mid); color: var(--primary); }
+.btn-danger { background: var(--red); color: white; }
+.btn-danger:hover { background: #b91c1c; }
+.btn-pink { background: linear-gradient(100deg, var(--accent-pink), var(--accent-rose)); color: white; box-shadow: 0 2px 8px rgba(192,57,139,.3); }
+.btn-pink:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(192,57,139,.4); }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-block { width: 100%; justify-content: center; }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 3px 8px; border-radius: 20px; }
+.badge-purple { background: var(--primary-light); color: var(--primary); }
+.badge-green { background: var(--chart-green-lt); color: var(--chart-green); }
+.badge-blue { background: var(--accent-blue-lt); color: var(--accent-blue); }
+.badge-pink { background: var(--accent-pink-lt); color: var(--accent-pink); }
+.badge-gold { background: var(--gold-light); color: var(--gold); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-orange { background: var(--orange-light); color: var(--orange); }
+.badge-gray { background: var(--gray-200); color: var(--gray-600); }
+
+.chip-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; margin-bottom: 16px; }
+.chip-scroll::-webkit-scrollbar { display: none; }
+.chip { flex-shrink: 0; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1.5px solid var(--border); background: white; color: var(--text2); transition: all .15s; cursor: pointer; white-space: nowrap; }
+.chip.active { background: linear-gradient(100deg, var(--primary), var(--primary-mid)); border-color: var(--primary); color: white; }
+.chip:hover:not(.active) { border-color: var(--primary-mid); color: var(--primary); }
+
+.prog-row { margin-bottom: 12px; }
+.prog-labels { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+.prog-name { font-weight: 500; color: var(--text2); }
+.prog-val { font-weight: 700; color: var(--text); }
+.prog-bar { height: 7px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 4px; transition: width 1.2s ease; }
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* ====================== HERO BANNER ====================== */
+.hero {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 45%, var(--accent-blue) 100%);
+  border-radius: var(--r-xl); padding: 28px 24px;
+  color: white; margin-bottom: 20px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(59,45,143,.3);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(192,57,139,.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero::after { content: '💜'; position: absolute; right: -10px; bottom: -14px; font-size: 100px; opacity: .07; pointer-events: none; }
+.hero-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; opacity: .75; margin-bottom: 8px; }
+.hero-title { font-family: var(--display); font-size: clamp(20px, 5vw, 28px); font-weight: 900; line-height: 1.15; margin-bottom: 8px; letter-spacing: -.3px; }
+.hero-sub { font-size: 13px; opacity: .82; line-height: 1.6; margin-bottom: 20px; max-width: 500px; }
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-btn-solid { padding: 11px 20px; background: white; color: var(--primary); font-family: var(--display); font-size: 13px; font-weight: 800; border: none; border-radius: var(--r-sm); cursor: pointer; transition: all .15s; }
+.hero-btn-solid:hover { background: var(--primary-light); }
+.hero-btn-outline { padding: 11px 20px; background: rgba(255,255,255,.15); color: white; font-family: var(--display); font-size: 13px; font-weight: 800; border: 1.5px solid rgba(255,255,255,.35); border-radius: var(--r-sm); cursor: pointer; transition: all .15s; }
+.hero-btn-outline:hover { background: rgba(255,255,255,.22); }
+.hero-score { position: absolute; right: 24px; top: 24px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); border-radius: var(--r); padding: 12px 18px; text-align: center; }
+.hero-score-val { font-family: var(--display); font-size: 36px; font-weight: 900; line-height: 1; }
+.hero-score-lbl { font-size: 10px; opacity: .75; margin-top: 3px; }
+@media(max-width:500px){ .hero-score { display: none; } }
+
+/* ====================== BIOIMPEDÂNCIA BANNER ====================== */
+.bio-banner {
+  background: linear-gradient(120deg, var(--accent-pink) 0%, var(--accent-rose) 50%, #ff6b9d 100%);
+  border-radius: var(--r-xl); padding: 22px 22px;
+  color: white; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 6px 24px rgba(192,57,139,.35);
+  cursor: pointer; transition: all .2s;
+}
+.bio-banner:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(192,57,139,.45); }
+.bio-banner::after { content: '⚕️'; position: absolute; right: 16px; bottom: -8px; font-size: 80px; opacity: .12; pointer-events: none; }
+.bio-ico { font-size: 44px; flex-shrink: 0; }
+.bio-ttl { font-family: var(--display); font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+.bio-sub { font-size: 12px; opacity: .88; line-height: 1.5; }
+.bio-btn { margin-left: auto; flex-shrink: 0; background: white; color: var(--accent-pink); font-family: var(--display); font-size: 12px; font-weight: 800; border: none; border-radius: var(--r-sm); padding: 10px 16px; cursor: pointer; white-space: nowrap; }
+.bio-btn:hover { background: #fff0f8; }
+@media(max-width:500px){ .bio-btn { display: none; } }
+
+/* ====================== KPI ROW ====================== */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+@media(max-width:600px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi-card { background: white; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px 14px; box-shadow: var(--shadow-sm); border-top: 3px solid var(--primary-mid); }
+.kpi-card.kpi-green { border-top-color: var(--chart-green); }
+.kpi-card.kpi-blue { border-top-color: var(--accent-blue); }
+.kpi-card.kpi-red { border-top-color: var(--red); }
+.kpi-card.kpi-pink { border-top-color: var(--accent-pink); }
+.kpi-ico { font-size: 20px; margin-bottom: 8px; }
+.kpi-lbl { font-size: 10px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 3px; }
+.kpi-val { font-family: var(--display); font-size: 26px; font-weight: 900; line-height: 1; color: var(--primary); }
+.kpi-card.kpi-green .kpi-val { color: var(--chart-green); }
+.kpi-card.kpi-blue .kpi-val { color: var(--accent-blue); }
+.kpi-card.kpi-red .kpi-val { color: var(--red); }
+.kpi-card.kpi-pink .kpi-val { color: var(--accent-pink); }
+.kpi-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* ====================== EVENT CARDS ====================== */
+.events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+@media(max-width:900px) { .events-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width:500px) { .events-grid { grid-template-columns: 1fr; } }
+.ev-card { cursor: pointer; }
+.ev-art { height: 150px; position: relative; display: flex; align-items: center; justify-content: center; font-size: 56px; overflow: hidden; }
+.ev-art-bg { position: absolute; inset: 0; }
+.ev-art-emoji { position: relative; z-index: 1; }
+.ev-sec-tag { position: absolute; top: 10px; left: 10px; z-index: 2; }
+.ev-full-tag { position: absolute; top: 10px; right: 10px; z-index: 2; background: var(--red); color: white; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 4px; letter-spacing: .05em; }
+.ev-enrolled-tag { position: absolute; top: 10px; right: 10px; z-index: 2; background: var(--chart-green); color: white; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 4px; letter-spacing: .05em; }
+.ev-body { padding: 14px; }
+.ev-title { font-family: var(--display); font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 5px; line-height: 1.3; }
+.ev-meta { font-size: 11px; color: var(--text3); line-height: 1.7; margin-bottom: 10px; }
+.ev-foot { display: flex; align-items: center; justify-content: space-between; }
+.ev-spots { font-size: 11px; font-weight: 700; color: var(--text2); }
+.ev-spots.full { color: var(--red); }
+.ev-spots.enrolled { color: var(--chart-green); }
+
+/* ====================== CALENDAR ====================== */
+.cal-card { background: white; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 20px; }
+.cal-hd { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: linear-gradient(100deg, var(--primary-dark), var(--primary)); }
+.cal-month { font-family: var(--display); font-size: 16px; font-weight: 800; color: white; }
+.cal-nav { background: rgba(255,255,255,.15); border: none; color: white; padding: 5px 12px; border-radius: var(--r-sm); font-size: 13px; font-weight: 700; }
+.cal-nav:hover { background: rgba(255,255,255,.25); }
+.cal-grid { padding: 12px 14px; }
+.cal-week { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; margin-bottom: 3px; }
+.cal-wday { text-align: center; font-size: 10px; font-weight: 800; color: var(--text3); text-transform: uppercase; padding: 4px 0; }
+.cal-day { min-height: 52px; border-radius: var(--r-sm); padding: 5px; border: 1px solid transparent; cursor: pointer; transition: all .15s; }
+.cal-day:hover { border-color: var(--primary-mid); background: var(--primary-pale); }
+.cal-day.today { border-color: var(--primary); background: var(--primary-light); }
+.cal-day.other { opacity: .3; }
+.cal-dn { font-size: 11px; font-weight: 700; color: var(--text); }
+.cal-day.today .cal-dn { color: var(--primary); }
+.cal-ev { font-size: 9px; font-weight: 700; border-radius: 3px; padding: 1px 4px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cel-saude { background: var(--primary-light); color: var(--primary); }
+.cel-esporte { background: var(--accent-blue-lt); color: var(--accent-blue); }
+.cel-cultura { background: var(--gold-light); color: var(--gold); }
+.cal-legend { display: flex; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--border); }
+.cal-leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text2); }
+.cal-leg-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* ====================== PROGRESSION ====================== */
+.prog-tracker { background: white; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px; }
+.pt-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.pt-ico { width: 48px; height: 48px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.pt-name { font-family: var(--display); font-size: 15px; font-weight: 800; }
+.pt-sub { font-size: 12px; color: var(--text3); margin-top: 1px; }
+.pt-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin: 14px 0; }
+@media(max-width:400px){ .pt-stats { grid-template-columns: repeat(2,1fr); } }
+.pt-stat { background: var(--gray-50); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 8px; text-align: center; }
+.pt-stat-val { font-family: var(--display); font-size: 18px; font-weight: 900; color: var(--primary); }
+.pt-stat-lbl { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+.milestones { display: flex; gap: 6px; flex-wrap: wrap; }
+.ms { padding: 5px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1.5px solid; display: flex; align-items: center; gap: 4px; }
+.ms.done { background: var(--primary-light); border-color: var(--primary-mid); color: var(--primary); }
+.ms.next { background: white; border-color: var(--border); color: var(--text3); border-style: dashed; }
+
+/* ====================== QR ====================== */
+.qr-section { text-align: center; padding: 28px 16px; }
+.qr-box { width: 140px; height: 140px; margin: 0 auto 16px; background: var(--gray-50); border: 2px solid var(--border); border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-size: 72px; }
+.qr-code { font-family: monospace; font-size: 20px; font-weight: 800; letter-spacing: 6px; color: var(--primary); background: var(--primary-light); padding: 10px 18px; border-radius: var(--r-sm); display: inline-block; margin-bottom: 10px; }
+
+/* ====================== GESTOR TABLE ====================== */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
+table.data th { text-align: left; font-size: 10px; font-weight: 800; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; padding: 0 12px 10px; border-bottom: 1px solid var(--border); }
+table.data td { padding: 12px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: middle; }
+table.data tr:last-child td { border-bottom: none; }
+table.data td:first-child { font-weight: 600; color: var(--text); }
+table.data tbody tr:hover td { background: var(--gray-50); }
+
+/* ====================== SEC GROUPS ====================== */
+.sec-hd-row { display: flex; align-items: center; justify-content: space-between; margin: 24px 0 12px; padding-bottom: 12px; border-bottom: 2px solid var(--primary-light); }
+.sec-hd-left { display: flex; align-items: center; gap: 10px; }
+.sec-hd-title { font-family: var(--display); font-size: 16px; font-weight: 900; }
+.sec-filter-row { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; scrollbar-width: none; }
+.sec-filter-row::-webkit-scrollbar { display: none; }
+.sec-chip { flex-shrink: 0; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1.5px solid var(--border); background: white; color: var(--text2); cursor: pointer; transition: all .15s; }
+.sec-chip.active { background: linear-gradient(100deg, var(--primary), var(--primary-mid)); border-color: var(--primary); color: white; }
+.sec-chip:hover:not(.active) { border-color: var(--primary-mid); color: var(--primary); }
+
+/* ====================== CHARTS — DASHBOARD VERDE ====================== */
+.alert-box { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r); margin-bottom: 12px; border: 1px solid; }
+.alert-box.danger { background: var(--red-light); border-color: #fca5a5; }
+.alert-box.warn { background: var(--gold-light); border-color: #fcd34d; }
+.alert-ico { font-size: 18px; flex-shrink: 0; }
+.alert-ttl { font-size: 13px; font-weight: 700; color: var(--text); }
+.alert-sub { font-size: 11px; color: var(--text2); margin-top: 3px; line-height: 1.5; }
+.chart-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.cbr-lbl { font-size: 12px; font-weight: 500; color: var(--text2); min-width: 160px; }
+.cbr-track { flex: 1; height: 22px; background: var(--gray-100); border-radius: var(--r-sm); overflow: hidden; display: flex; }
+.cbr-fill { height: 100%; display: flex; align-items: center; padding: 0 8px; font-size: 10px; font-weight: 800; color: white; }
+.cbr-num { font-size: 11px; color: var(--text3); min-width: 60px; text-align: right; }
+.chart-legend { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+.cl-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text2); }
+.cl-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ====================== LOCAIS ====================== */
+.locais-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-bottom: 20px; }
+@media(max-width:500px) { .locais-grid { grid-template-columns: 1fr; } }
+.local-card { background: white; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px; box-shadow: var(--shadow-sm); cursor: pointer; transition: all .15s; display: flex; flex-direction: column; gap: 10px; }
+.local-card:hover { border-color: var(--primary-mid); transform: translateY(-2px); box-shadow: var(--shadow); }
+.local-top { display: flex; gap: 12px; align-items: flex-start; }
+.local-ico { width: 40px; height: 40px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.local-name { font-family: var(--display); font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+.local-addr { font-size: 11px; color: var(--text3); }
+.local-foot { display: flex; justify-content: space-between; align-items: center; }
+.local-cap { font-size: 11px; color: var(--text2); font-weight: 600; }
+.map-wrap { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); margin-bottom: 8px; background: var(--primary-light); }
+.map-wrap iframe { width: 100%; height: 340px; border: none; display: block; }
+@media(max-width:600px) { .map-wrap iframe { height: 240px; } }
+
+/* ====================== EM BREVE ====================== */
+.soon-banner {
+  background: linear-gradient(135deg, var(--primary-dark), var(--accent-blue));
+  border-radius: var(--r-xl); padding: 24px 22px; color: white; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 18px; box-shadow: 0 6px 24px rgba(59,45,143,.3);
+}
+.soon-ico { font-size: 44px; flex-shrink: 0; }
+.soon-ttl { font-family: var(--display); font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+.soon-sub { font-size: 13px; opacity: .8; line-height: 1.55; }
+.soon-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+@media(max-width:700px) { .soon-grid { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:400px) { .soon-grid { grid-template-columns: 1fr; } }
+.soon-card { background: white; border: 1.5px dashed var(--border); border-radius: var(--r-lg); padding: 20px; text-align: center; transition: all .15s; }
+.soon-card:hover { border-color: var(--primary-mid); border-style: solid; }
+.soon-card-ico { font-size: 32px; margin-bottom: 10px; }
+.soon-card-ttl { font-family: var(--display); font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+.soon-card-sub { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+/* ====================== MODAL ====================== */
+.modal-overlay { position: fixed; inset: 0; background: rgba(26,19,51,.7); z-index: 100; display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(4px); padding: 16px; }
+.modal-overlay.open { display: flex; }
+@media(min-width:600px) { .modal-overlay { align-items: center; } }
+.modal { background: white; border-radius: var(--r-xl) var(--r-xl) 0 0; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 -8px 40px rgba(0,0,0,.2); animation: slideUp .25s ease; }
+@media(min-width:600px){ .modal { border-radius: var(--r-xl); animation: popIn .2s ease; } }
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.modal.modal-lg { max-width: 640px; }
+.modal-hd { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: white; z-index: 1; }
+.modal-title { font-family: var(--display); font-size: 17px; font-weight: 900; }
+.modal-close { width: 32px; height: 32px; border-radius: 50%; background: var(--gray-100); border: none; font-size: 16px; color: var(--text2); display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { background: var(--gray-200); }
+.modal-body { padding: 20px; }
+.modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; gap: 10px; position: sticky; bottom: 0; background: white; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:400px){ .form-row { grid-template-columns: 1fr; } }
+.form-g { margin-bottom: 14px; }
+textarea.form-input { resize: vertical; min-height: 72px; }
+select.form-input { cursor: pointer; }
+
+/* ====================== UPLOAD ====================== */
+.upload-zone { border: 2px dashed var(--border); border-radius: var(--r); padding: 28px; text-align: center; background: var(--gray-50); cursor: pointer; transition: all .15s; }
+.upload-zone:hover { border-color: var(--primary-mid); background: var(--primary-pale); }
+.upload-ico { font-size: 28px; margin-bottom: 8px; }
+.upload-txt { font-size: 13px; font-weight: 700; color: var(--text2); }
+.upload-sub { font-size: 11px; color: var(--text3); margin-top: 3px; }
+.upload-preview { background: var(--primary-light); border-radius: var(--r); padding: 20px; text-align: center; font-size: 48px; border: 1px solid var(--primary-mid); }
+
+/* ====================== MAP PICKER ====================== */
+.map-picker { border-radius: var(--r); overflow: hidden; border: 2px solid var(--border); margin: 8px 0 14px; background: var(--primary-pale); }
+.map-picker iframe { width: 100%; height: 280px; border: none; display: block; }
+.map-selected { display: flex; align-items: center; gap: 8px; background: var(--primary-light); border: 1px solid var(--primary-mid); border-radius: var(--r-sm); padding: 10px 12px; font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 10px; }
+
+/* ====================== NOTIF ====================== */
+.notif-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.notif-item:last-child { border-bottom: none; }
+.notif-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.notif-dot.unread { background: var(--accent-pink); }
+.notif-dot.read { background: var(--border); }
+.notif-txt { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.notif-time { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+/* ====================== BIOIMPEDÂNCIA FORM ====================== */
+.bio-section { background: linear-gradient(120deg, #fff0f8, #fff5f0); border: 1.5px solid #f9c8e5; border-radius: var(--r-lg); padding: 20px; margin-bottom: 16px; }
+.bio-step { display: none; }
+.bio-step.active { display: block; animation: fadeUp .2s ease; }
+.bio-stepper { display: flex; gap: 0; margin-bottom: 20px; }
+.bio-step-item { flex: 1; text-align: center; position: relative; }
+.bio-step-item:not(:last-child)::after { content: ''; position: absolute; top: 12px; left: 50%; right: -50%; height: 2px; background: var(--border); z-index: 0; }
+.bio-step-item.done::after { background: var(--accent-pink); }
+.bio-step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--border); color: var(--text3); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 4px; position: relative; z-index: 1; }
+.bio-step-item.active .bio-step-num { background: var(--accent-pink); color: white; }
+.bio-step-item.done .bio-step-num { background: var(--chart-green); color: white; }
+.bio-step-lbl { font-size: 9px; font-weight: 700; color: var(--text3); text-transform: uppercase; }
+.bio-step-item.active .bio-step-lbl { color: var(--accent-pink); }
+
+/* ====================== AGENDAMENTOS GESTOR ====================== */
+.bio-request-card { background: white; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; }
+.bio-req-ico { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-pink-lt); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.bio-req-info { flex: 1; }
+.bio-req-name { font-family: var(--display); font-size: 14px; font-weight: 800; }
+.bio-req-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.bio-req-actions { display: flex; gap: 6px; }
+
+/* ====================== TOAST ====================== */
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: linear-gradient(100deg, var(--primary), var(--primary-mid)); color: white; padding: 12px 20px; border-radius: 24px; font-size: 13px; font-weight: 700; box-shadow: 0 8px 32px rgba(59,45,143,.3); z-index: 300; opacity: 0; transition: all .3s; white-space: nowrap; max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 8px; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.warn { background: linear-gradient(100deg, var(--red), #ef4444); }
+.toast.success { background: linear-gradient(100deg, var(--chart-green), var(--chart-teal)); }
+@media(min-width:600px){ .toast { bottom: 24px; } }
+
+/* ====================== INFO ROWS ====================== */
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.info-row:last-child { border-bottom: none; }
+.info-key { color: var(--text3); font-weight: 500; }
+.info-val { font-weight: 700; color: var(--text); text-align: right; }
+
+/* ====================== FOOTER ====================== */
+.site-footer { background: var(--green-dark); color: rgba(255,255,255,.65); margin-top: 32px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 32px 20px 20px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 24px; }
+@media(max-width:700px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:400px){ .footer-grid { grid-template-columns: 1fr; } }
+.footer-logo { font-family: var(--display); font-size: 16px; font-weight: 900; color: white; margin-bottom: 8px; }
+.footer-addr { font-size: 11px; line-height: 1.8; }
+.footer-col-h { font-size: 10px; font-weight: 800; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+.footer-lnk { display: block; font-size: 12px; color: rgba(255,255,255,.6); text-decoration: none; margin-bottom: 6px; }
+.footer-lnk:hover { color: white; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 11px; color: rgba(255,255,255,.35); }
+
+/* ====================== ENROLLED EVENTS LIST ====================== */
+.enrolled-list { background: var(--primary-light); border: 1px solid var(--primary-mid); border-radius: var(--r-lg); padding: 14px 16px; margin-bottom: 16px; }
+.enrolled-title { font-family: var(--display); font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+.enrolled-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(91,75,196,.15); }
+.enrolled-item:last-child { border-bottom: none; }
+.enrolled-ico { font-size: 18px; }
+.enrolled-name { font-size: 12px; font-weight: 700; color: var(--text); flex: 1; }
+.enrolled-date { font-size: 11px; color: var(--text3); }
+</style>
+</head>
+<body>
+
+<!-- LGPD -->
+<div class="overlay" id="lgpdOverlay">
+  <div class="lgpd-card">
+    <div class="lgpd-top">
+      <div class="lgpd-ico">🔒</div>
+      <div>
+        <div class="lgpd-ttl">Privacidade e Consentimento</div>
+        <div class="lgpd-sttl">Prefeitura de Nova Lima · Plataforma NovaVida</div>
+      </div>
+    </div>
+    <div class="lgpd-body">
+      <div class="lgpd-sec">
+        <div class="lgpd-sec-h">📋 Sobre o NovaVida</div>
+        <p class="lgpd-p">A plataforma <strong>NovaVida</strong> é um serviço digital da Prefeitura de Nova Lima para divulgação e gestão de atividades de saúde, esporte e cultura. Seus dados são tratados conforme a <strong>Lei Geral de Proteção de Dados — LGPD (Lei 13.709/2018)</strong>.</p>
+      </div>
+      <div class="lgpd-sec">
+        <div class="lgpd-sec-h">✅ Consentimentos necessários</div>
+        <div class="consent-item"><input type="checkbox" id="c1"><label class="consent-label" for="c1"><strong>Dados de identificação:</strong> nome, CPF, data de nascimento e contato para cadastro e comunicação.</label></div>
+        <div class="consent-item"><input type="checkbox" id="c2"><label class="consent-label" for="c2"><strong>Dados de saúde:</strong> registro de participações em atividades para monitoramento de adesão (Art. 11, II "b" da LGPD).</label></div>
+        <div class="consent-item"><input type="checkbox" id="c3"><label class="consent-label" for="c3"><strong>Compartilhamento:</strong> dados de presença com as Secretarias Municipais para planejamento de políticas públicas.</label></div>
+        <div class="consent-item"><input type="checkbox" id="c4"><label class="consent-label" for="c4"><strong>Comunicações:</strong> notificações de eventos e lembretes 48h antes via WhatsApp/SMS informado no cadastro.</label></div>
+      </div>
+      <p class="lgpd-p" style="font-size:11px">Você pode revogar consentimentos a qualquer momento no seu perfil. Dúvidas: <strong>privacidade@novalima.mg.gov.br</strong> · (31) 3180-5760</p>
+    </div>
+    <div class="lgpd-foot">
+      <button class="btn-accept-all" onclick="acceptAll()">☑️ Aceitar todos os termos de uma vez</button>
+      <button class="btn-accept" onclick="acceptLGPD()">Li e aceito — Entrar na plataforma</button>
+    </div>
+  </div>
+</div>
+
+<!-- ACCESS BAR -->
+<div class="access-bar">
+  <div class="access-links">
+    <span>Prefeitura de Nova Lima · CNPJ: 22.934.889/0001-17</span>
+    <a href="#">Canais de Atendimento</a>
+    <a href="#">Ouvidoria</a>
+    <a href="#">Acessibilidade</a>
+  </div>
+  <div class="access-a11y">
+    <button class="a11y-btn" onclick="document.body.style.fontSize='16px'">A+</button>
+    <button class="a11y-btn" onclick="document.body.style.fontSize='13px'">A-</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo-link" href="#">
+      <div class="logo-badge">NL</div>
+      <div class="logo-texts">
+        <div class="logo-main">NovaVida</div>
+        <div class="logo-sub">Prefeitura de Nova Lima</div>
+      </div>
+    </a>
+    <div class="header-spacer"></div>
+    <nav class="header-nav" id="desktopNav"></nav>
+    <div id="headerUserArea">
+      <div style="display:flex;gap:8px">
+        <button class="hnav-btn" onclick="triggerLogin('cidadao')">Cidadão</button>
+        <button class="hnav-btn" style="background:rgba(255,255,255,.15)" onclick="triggerLogin('gestor')">Gestor</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<div class="screen active" id="screenLogin">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-top">
+        <div class="login-logo-row">
+          <div class="login-badge">NL</div>
+          <div><div class="login-brand">NovaVida<span>Prefeitura de Nova Lima</span></div></div>
+        </div>
+      </div>
+      <div class="login-body">
+        <div class="tab-row">
+          <button class="tab-btn active" id="tabC" onclick="switchTab('cidadao',this)">👤 Cidadão</button>
+          <button class="tab-btn" id="tabG" onclick="switchTab('gestor',this)">🏛️ Gestor</button>
+        </div>
+        <div id="fCidadao">
+          <div class="form-group"><label class="form-label">CPF</label><input class="form-input" placeholder="000.000.000-00" value="123.456.789-00"></div>
+          <div class="form-group"><label class="form-label">Senha</label><input class="form-input" type="password" value="••••••••"></div>
+          <button class="btn-login" onclick="login('cidadao')">Entrar</button>
+        </div>
+        <div id="fGestor" style="display:none">
+          <div class="form-group"><label class="form-label">E-mail institucional</label><input class="form-input" value="gestor@novalima.mg.gov.br"></div>
+          <div class="form-group"><label class="form-label">Senha</label><input class="form-input" type="password" value="••••••••"></div>
+          <button class="btn-login" onclick="login('gestor')">Entrar como Gestor</button>
+        </div>
+        <div class="demo-sep"><span>Acesso rápido</span></div>
+        <div class="demo-row">
+          <button class="demo-btn" onclick="login('cidadao')">👤 Entrar como Cidadão</button>
+          <button class="demo-btn" onclick="login('gestor')">🏛️ Entrar como Gestor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="sub-nav"><div class="sub-nav-inner" id="subNavInner"></div></div>
+  <div class="app-body">
+
+    <!-- ======== CIDADÃO: EVENTOS ======== -->
+    <div class="page" id="p-eventos">
+      <div class="hero">
+        <div class="hero-label">Prefeitura de Nova Lima</div>
+        <div class="hero-title">Saúde e bem-estar<br>para toda a comunidade</div>
+        <div class="hero-sub">Atividades gratuitas de saúde, esporte e cultura promovidas pela Prefeitura de Nova Lima.</div>
+        <div class="hero-btns">
+          <button class="hero-btn-solid" onclick="goPage('p-calendario')">📅 Ver calendário</button>
+          <button class="hero-btn-outline" onclick="goPage('p-progresso')">📊 Meu progresso</button>
+        </div>
+        <div class="hero-score"><div class="hero-score-val">78</div><div class="hero-score-lbl">Pontuação de saúde</div></div>
+      </div>
+
+      <!-- Bioimpedância Banner -->
+      <div class="bio-banner" onclick="goPage('p-bioimpedancia')">
+        <div class="bio-ico">⚕️</div>
+        <div style="flex:1">
+          <div class="bio-ttl">Olá Novalimense! Cuide da sua saúde 💜</div>
+          <div class="bio-sub">Você quer acompanhar sua saúde? Venha fazer sua <strong>bioimpedância gratuita!</strong> Monitore seu peso, gordura e massa muscular com acompanhamento profissional.</div>
+        </div>
+        <button class="bio-btn">Agendar agora →</button>
+      </div>
+
+      <!-- Eventos inscritos -->
+      <div id="enrolledSection" style="display:none" class="enrolled-list">
+        <div class="enrolled-title">📋 Meus eventos inscritos</div>
+        <div id="enrolledItems"></div>
+      </div>
+
+      <div class="section-hd" style="margin-bottom:10px">
+        <div><div class="section-title">Eventos disponíveis</div></div>
+      </div>
+
+      <div class="chip-scroll">
+        <span class="chip active" onclick="chipSel(this,'cat','todos')">Todos</span>
+        <span class="chip" onclick="chipSel(this,'cat','saude')">🏥 Saúde</span>
+        <span class="chip" onclick="chipSel(this,'cat','esporte')">⚽ Esporte</span>
+        <span class="chip" onclick="chipSel(this,'cat','cultura')">🎭 Cultura</span>
+        <span class="chip" onclick="chipSel(this,'cat','educacao')">📚 Educação</span>
+      </div>
+
+      <div class="events-grid" id="eventsGrid">
+        <!-- events rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ======== CIDADÃO: BIOIMPEDÂNCIA ======== -->
+    <div class="page" id="p-bioimpedancia">
+      <div class="section-hd">
+        <div><div class="section-title">Bioimpedância Gratuita</div><div class="section-sub">Monitore sua composição corporal com acompanhamento da Prefeitura</div></div>
+      </div>
+
+      <div style="background:linear-gradient(120deg,var(--accent-pink),var(--accent-rose));border-radius:var(--r-xl);padding:22px;color:white;margin-bottom:20px;box-shadow:0 6px 24px rgba(192,57,139,.3)">
+        <div style="font-family:var(--display);font-size:18px;font-weight:900;margin-bottom:6px">⚕️ O que é bioimpedância?</div>
+        <div style="font-size:13px;opacity:.9;line-height:1.6">A bioimpedância é um exame indolor e rápido que mede sua composição corporal: percentual de gordura, massa muscular, hidratação e muito mais. É totalmente gratuita para moradores de Nova Lima!</div>
+      </div>
+
+      <div class="bio-section">
+        <div class="bio-stepper" id="bioStepper">
+          <div class="bio-step-item active" data-step="1"><div class="bio-step-num">1</div><div class="bio-step-lbl">Saúde</div></div>
+          <div class="bio-step-item" data-step="2"><div class="bio-step-num">2</div><div class="bio-step-lbl">Contato</div></div>
+          <div class="bio-step-item" data-step="3"><div class="bio-step-num">3</div><div class="bio-step-lbl">Agendamento</div></div>
+          <div class="bio-step-item" data-step="4"><div class="bio-step-num">4</div><div class="bio-step-lbl">Confirmação</div></div>
+        </div>
+
+        <!-- Step 1: Dados de saúde -->
+        <div class="bio-step active" id="bioStep1">
+          <div style="font-family:var(--display);font-size:15px;font-weight:800;margin-bottom:14px;color:var(--accent-pink)">📋 Dados de Saúde</div>
+          <div class="form-row">
+            <div class="form-g"><label class="form-label">Nome completo</label><input class="form-input" id="bioNome" value="Maria Rosa Santos"></div>
+            <div class="form-g"><label class="form-label">Data de nascimento</label><input class="form-input" type="date" id="bioNasc" value="1985-06-15"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-g"><label class="form-label">CPF</label><input class="form-input" id="bioCpf" value="123.456.789-00"></div>
+            <div class="form-g"><label class="form-label">Cartão do SUS (CNS)</label><input class="form-input" id="bioCns" placeholder="000 0000 0000 0000"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-g"><label class="form-label">Peso atual (kg)</label><input class="form-input" type="number" id="bioPeso" placeholder="Ex: 70"></div>
+            <div class="form-g"><label class="form-label">Altura (cm)</label><input class="form-input" type="number" id="bioAltura" placeholder="Ex: 165"></div>
+          </div>
+          <div class="form-g"><label class="form-label">Acompanhamentos médicos ativos</label>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px" id="acompCheck">
+              <label style="display:flex;align-items:center;gap:5px;font-size:12px;background:white;border:1px solid var(--border);border-radius:20px;padding:5px 10px;cursor:pointer"><input type="checkbox" style="accent-color:var(--accent-pink)"> Diabetes</label>
+              <label style="display:flex;align-items:center;gap:5px;font-size:12px;background:white;border:1px solid var(--border);border-radius:20px;padding:5px 10px;cursor:pointer"><input type="checkbox" style="accent-color:var(--accent-pink)"> Hipertensão</label>
+              <label style="display:flex;align-items:center;gap:5px;font-size:12px;background:white;border:1px solid var(--border);border-radius:20px;padding:5px 10px;cursor:pointer"><input type="checkbox" style="accent-color:var(--accent-pink)"> Dislipidemia</label>
+              <label style="display:flex;align-items:center;gap:5px;font-size:12px;background:white;border:1px solid var(--border);border-radius:20px;padding:5px 10px;cursor:pointer"><input type="checkbox" style="accent-color:var(--accent-pink)"> Obesidade</label>
+              <label style="display:flex;align-items:center;gap:5px;font-size:12px;background:white;border:1px solid var(--border);border-radius:20px;padding:5px 10px;cursor:pointer"><input type="checkbox" style="accent-color:var(--accent-pink)"> Nenhum</label>
+            </div>
+          </div>
+          <div class="form-g"><label class="form-label">Observações de saúde</label><textarea class="form-input" placeholder="Alergias, medicamentos em uso, histórico relevante..."></textarea></div>
+          <button class="btn btn-pink btn-block" onclick="bioNext(2)">Próximo: Contato →</button>
+        </div>
+
+        <!-- Step 2: Contato -->
+        <div class="bio-step" id="bioStep2">
+          <div style="font-family:var(--display);font-size:15px;font-weight:800;margin-bottom:14px;color:var(--accent-pink)">📞 Dados de Contato</div>
+          <div class="form-row">
+            <div class="form-g"><label class="form-label">WhatsApp</label><input class="form-input" value="(31) 98765-4321"></div>
+            <div class="form-g"><label class="form-label">E-mail</label><input class="form-input" value="maria@email.com"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-g"><label class="form-label">Bairro</label><select class="form-input"><option>Centro</option><option>Jd. Canadá</option><option>Vila da Serra</option><option>Vera Cruz</option><option>Alphaville</option></select></div>
+            <div class="form-g"><label class="form-label">UBS de referência</label><select class="form-input"><option>UBS Centro</option><option>UBS Vera Cruz</option><option>UBS Jd. Canadá</option></select></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:4px">
+            <button class="btn btn-ghost" onclick="bioNext(1)">← Voltar</button>
+            <button class="btn btn-pink" style="flex:1" onclick="bioNext(3)">Próximo: Agendar →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Agendamento -->
+        <div class="bio-step" id="bioStep3">
+          <div style="font-family:var(--display);font-size:15px;font-weight:800;margin-bottom:14px;color:var(--accent-pink)">📅 Agendamento</div>
+          <div style="background:var(--gold-light);border:1px solid #fcd34d;border-radius:var(--r-sm);padding:12px;margin-bottom:14px;font-size:12px;color:#92400e">
+            ℹ️ O gestor irá confirmar o dia, local e modalidade (presencial ou online) após analisar sua solicitação.
+          </div>
+          <div class="form-row">
+            <div class="form-g"><label class="form-label">Preferência de período</label><select class="form-input"><option>Manhã (08h–12h)</option><option>Tarde (12h–17h)</option><option>Qualquer horário</option></select></div>
+            <div class="form-g"><label class="form-label">Preferência de dia</label><select class="form-input"><option>Segunda-feira</option><option>Terça-feira</option><option>Quarta-feira</option><option>Quinta-feira</option><option>Sexta-feira</option><option>Qualquer dia</option></select></div>
+          </div>
+          <div class="form-g"><label class="form-label">Modalidade preferida</label>
+            <div style="display:flex;gap:8px;margin-top:4px">
+              <label style="flex:1;display:flex;align-items:center;gap:6px;background:white;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;cursor:pointer;font-size:12px;font-weight:700"><input type="radio" name="bioMod" value="presencial" checked style="accent-color:var(--accent-pink)"> 🏥 Presencial</label>
+              <label style="flex:1;display:flex;align-items:center;gap:6px;background:white;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;cursor:pointer;font-size:12px;font-weight:700"><input type="radio" name="bioMod" value="online" style="accent-color:var(--accent-pink)"> 💻 Online</label>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:4px">
+            <button class="btn btn-ghost" onclick="bioNext(2)">← Voltar</button>
+            <button class="btn btn-pink" style="flex:1" onclick="bioSubmit()">Enviar solicitação ✓</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Confirmação -->
+        <div class="bio-step" id="bioStep4">
+          <div style="text-align:center;padding:20px 10px">
+            <div style="font-size:56px;margin-bottom:12px">🎉</div>
+            <div style="font-family:var(--display);font-size:20px;font-weight:900;color:var(--accent-pink);margin-bottom:8px">Solicitação enviada!</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px">Sua solicitação de bioimpedância foi enviada para a equipe da Prefeitura. Você receberá uma confirmação via WhatsApp com o local, data e horário definidos pelo gestor.</div>
+            <div style="background:var(--accent-pink-lt);border:1px solid #f9c8e5;border-radius:var(--r);padding:14px;margin-bottom:16px;font-size:12px;color:var(--accent-pink)">
+              <strong>Protocolo:</strong> BIO-2026-0047<br>
+              <strong>Status:</strong> ⏳ Aguardando confirmação do gestor
+            </div>
+            <button class="btn btn-outline btn-block" onclick="goPage('p-eventos')">← Voltar para eventos</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CIDADÃO: CALENDÁRIO ======== -->
+    <div class="page" id="p-calendario">
+      <div class="section-hd"><div><div class="section-title">Calendário de Eventos</div><div class="section-sub">Agenda mensal de atividades em Nova Lima</div></div></div>
+      <div class="cal-card">
+        <div class="cal-hd">
+          <button class="cal-nav" onclick="calNav(-1)">‹ Anterior</button>
+          <div class="cal-month" id="calLabel">Abril 2026</div>
+          <button class="cal-nav" onclick="calNav(1)">Próximo ›</button>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-week">
+            <div class="cal-wday">Dom</div><div class="cal-wday">Seg</div><div class="cal-wday">Ter</div><div class="cal-wday">Qua</div><div class="cal-wday">Qui</div><div class="cal-wday">Sex</div><div class="cal-wday">Sáb</div>
+          </div>
+          <div id="calCells" style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px"></div>
+        </div>
+        <div class="cal-legend">
+          <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--primary-light);border:1px solid var(--primary-mid)"></div>Saúde</div>
+          <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--accent-blue-lt);border:1px solid #93c5fd"></div>Esporte</div>
+          <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--gold-light);border:1px solid #fcd34d"></div>Cultura</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CIDADÃO: PROGRESSO ======== -->
+    <div class="page" id="p-progresso">
+      <div class="section-hd"><div><div class="section-title">Meu Progresso</div><div class="section-sub">Acompanhe sua evolução nas atividades</div></div></div>
+      <div class="prog-tracker">
+        <div class="pt-top">
+          <div class="pt-ico" style="background:var(--primary-light)">🚭</div>
+          <div style="flex:1"><div class="pt-name">Controle do Tabagismo</div><div class="pt-sub">Programa de abandono do cigarro · UBS Centro</div></div>
+          <span class="badge badge-purple">Ativo</span>
+        </div>
+        <div class="prog-row"><div class="prog-labels"><span class="prog-name">Dias sem fumar</span><span class="prog-val">12 dias</span></div><div class="prog-bar"><div class="prog-fill" style="width:40%;background:linear-gradient(90deg,var(--primary-mid),var(--accent-pink))"></div></div></div>
+        <div class="prog-row"><div class="prog-labels"><span class="prog-name">Sessões comparecidas</span><span class="prog-val">3/8</span></div><div class="prog-bar"><div class="prog-fill" style="width:37%;background:var(--accent-blue)"></div></div></div>
+        <div class="pt-stats">
+          <div class="pt-stat"><div class="pt-stat-val">12</div><div class="pt-stat-lbl">Dias sem fumar</div></div>
+          <div class="pt-stat"><div class="pt-stat-val">R$48</div><div class="pt-stat-lbl">Economizados</div></div>
+          <div class="pt-stat"><div class="pt-stat-val">3/8</div><div class="pt-stat-lbl">Sessões</div></div>
+          <div class="pt-stat"><div class="pt-stat-val">🔥7</div><div class="pt-stat-lbl">Sequência</div></div>
+        </div>
+        <div class="milestones">
+          <div class="ms done">✅ 1 semana</div><div class="ms done">✅ 10 dias</div><div class="ms next">⏳ 1 mês</div><div class="ms next">⏳ 3 meses</div>
+        </div>
+      </div>
+      <div class="prog-tracker">
+        <div class="pt-top">
+          <div class="pt-ico" style="background:var(--gold-light)">🏃</div>
+          <div style="flex:1"><div class="pt-name">Caminhada Semanal</div><div class="pt-sub">Grupo de exercício · Parque Municipal</div></div>
+          <span class="badge badge-gold">Ativo</span>
+        </div>
+        <div class="prog-row"><div class="prog-labels"><span class="prog-name">Participações</span><span class="prog-val">6/10</span></div><div class="prog-bar"><div class="prog-fill" style="width:60%;background:linear-gradient(90deg,var(--gold),#f59e0b)"></div></div></div>
+        <div class="pt-stats">
+          <div class="pt-stat"><div class="pt-stat-val" style="color:var(--gold)">6</div><div class="pt-stat-lbl">Caminhadas</div></div>
+          <div class="pt-stat"><div class="pt-stat-val" style="color:var(--gold)">42km</div><div class="pt-stat-lbl">Percorridos</div></div>
+          <div class="pt-stat"><div class="pt-stat-val" style="color:var(--gold)">4</div><div class="pt-stat-lbl">Restantes</div></div>
+          <div class="pt-stat"><div class="pt-stat-val" style="color:var(--gold)">🏅</div><div class="pt-stat-lbl">Certificado</div></div>
+        </div>
+        <div class="milestones">
+          <div class="ms done">✅ 1ª caminhada</div><div class="ms done">✅ 5 participações</div><div class="ms next">⏳ 10 participações</div>
+        </div>
+      </div>
+      <div class="card" style="overflow:visible">
+        <div style="padding:16px 18px;border-bottom:1px solid var(--border)"><div style="font-family:var(--display);font-size:15px;font-weight:800">Confirmar presença no evento</div></div>
+        <div class="qr-section">
+          <div class="qr-box">▦</div>
+          <div class="qr-code">NV-2847-A</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:6px">Grupo de Controle do Tabagismo · 30/03/2026<br>Apresente ao chegar no evento</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CIDADÃO: NOTIFICAÇÕES ======== -->
+    <div class="page" id="p-notif">
+      <div class="section-hd"><div><div class="section-title">Notificações</div><div class="section-sub">Lembretes e atualizações dos seus eventos</div></div></div>
+      <div class="card" id="notifList"><div style="padding:4px 18px">
+        <div class="notif-item"><div class="notif-dot unread"></div><div><div class="notif-txt">⏰ <strong>Lembrete — 48h:</strong> Seu evento <strong>Grupo de Controle do Tabagismo</strong> acontece em 2 dias (30/03 às 09h). Confirme sua presença!</div><div class="notif-time">Hoje, 09:00 · WhatsApp</div></div></div>
+        <div class="notif-item"><div class="notif-dot unread"></div><div><div class="notif-txt">✅ Inscrição confirmada no evento <strong>Roda de Conversa — Saúde Mental</strong>. Guarde sua vaga!</div><div class="notif-time">Ontem, 14:20</div></div></div>
+        <div class="notif-item"><div class="notif-dot read"></div><div><div class="notif-txt">🎉 Parabéns! Você completou <strong>12 dias sem fumar</strong>. Continue firme!</div><div class="notif-time">20/03, 08:00</div></div></div>
+      </div></div>
+    </div>
+
+    <!-- ======== GESTOR: EVENTOS ======== -->
+    <div class="page" id="p-g-eventos">
+      <div class="section-hd">
+        <div><div class="section-title">Gestão de Eventos</div><div class="section-sub">Crie, edite e remova eventos por secretaria</div></div>
+        <button class="btn btn-primary" onclick="openModal('mCriarEvento')">+ Criar evento</button>
+      </div>
+
+      <!-- Bioimpedâncias pendentes -->
+      <div style="background:linear-gradient(100deg,var(--accent-pink-lt),#fff0f0);border:1px solid #f9c8e5;border-radius:var(--r-lg);padding:16px;margin-bottom:20px">
+        <div style="font-family:var(--display);font-size:14px;font-weight:800;color:var(--accent-pink);margin-bottom:12px">⚕️ Solicitações de Bioimpedância <span class="badge badge-pink" style="margin-left:4px">1 pendente</span></div>
+        <div class="bio-request-card">
+          <div class="bio-req-ico">⚕️</div>
+          <div class="bio-req-info">
+            <div class="bio-req-name">Maria Rosa Santos</div>
+            <div class="bio-req-sub">BIO-2026-0047 · Preferência: Manhã · Presencial · Protocolo: 22/03/2026</div>
+          </div>
+          <div class="bio-req-actions">
+            <button class="btn btn-sm btn-primary" onclick="openModal('mAprovarBio')">✓ Aprovar</button>
+            <button class="btn btn-sm btn-ghost" onclick="showToast('Solicitação recusada.','warn')">✗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-filter-row">
+        <span class="sec-chip active" onclick="secFilter(this,'all')">📋 Todas</span>
+        <span class="sec-chip" onclick="secFilter(this,'Saúde')">🏥 Saúde</span>
+        <span class="sec-chip" onclick="secFilter(this,'Esporte')">⚽ Esporte</span>
+        <span class="sec-chip" onclick="secFilter(this,'Cultura')">🎭 Cultura</span>
+        <span class="sec-chip" onclick="secFilter(this,'Educação')">📚 Educação</span>
+      </div>
+
+      <!-- Saúde -->
+      <div class="sec-group" data-sec="Saúde">
+        <div class="sec-hd-row">
+          <div class="sec-hd-left"><span style="font-size:20px">🏥</span><div class="sec-hd-title" style="color:var(--primary)">Secretaria de Saúde</div><span class="badge badge-purple" id="saudeBadge">5 eventos</span></div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('mCriarEvento')">+ Novo</button>
+        </div>
+        <div class="card" style="margin-bottom:8px"><div class="table-wrap"><table class="data" id="saudeTable">
+          <thead><tr><th>Evento</th><th>Data</th><th>Local</th><th>Vagas</th><th>Espera</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="saudeTbody">
+            <tr><td>Grupo de Controle do Tabagismo</td><td>30/03 · 09h</td><td>📍 Esc. João Felipe</td><td style="color:var(--chart-green);font-weight:800">8/10</td><td>0</td><td><span class="badge badge-green">Ativo</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('mEditarEvento')">✏️</button><button class="btn btn-danger btn-sm" onclick="delRow(this)">🗑️</button></div></td></tr>
+            <tr><td>Grupo Controle da Hipertensão</td><td>05/04 · 10h</td><td>📍 UBS Centro</td><td style="color:var(--chart-green);font-weight:800">12/20</td><td>2</td><td><span class="badge badge-green">Ativo</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('mEditarEvento')">✏️</button><button class="btn btn-danger btn-sm" onclick="delRow(this)">🗑️</button></div></td></tr>
+            <tr><td>Grupo Terapêutico — Diabetes</td><td>08/04 · 14h</td><td>📍 CS Vera Cruz</td><td style="color:var(--orange);font-weight:800">15/15</td><td>5</td><td><span class="badge badge-orange">Lotado</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('mEditarEvento')">✏️</button><button class="btn btn-danger btn-sm" onclick="delRow(this)">🗑️</button></div></td></tr>
+            <tr><td>Roda de Conversa — Saúde Mental</td><td>12/04 · 09h</td><td>📍 CAPS Nova Lima</td><td style="color:var(--chart-green);font-weight:800">18/25</td><td>0</td><td><span class="badge badge-green">Ativo</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('mEditarEvento')">✏️</button><button class="btn btn-danger btn-sm" onclick="delRow(this)">🗑️</button></div></td></tr>
+            <tr><td>Caminhada da Saúde</td><td>Recorrente</td><td>📍 Parque Municipal</td><td style="color:var(--chart-green);font-weight:800">38/50</td><td>0</td><td><span class="badge badge-green">Ativo</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('mEditarEvento')">✏️</button><button class="btn btn-danger btn-sm" onclick="delRow(this)">🗑️</button></div></td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+
+      <!-- Esporte -->
+      <div class="sec-group" data-sec="Esporte">
+        <div class="sec-hd-row">
+          <div class="sec-hd-left"><span style="font-size:20px">⚽</span><div class="sec-hd-title" style="color:var(--accent-blue)">Secretaria de Esporte</div><span class="badge badge-blue">2 eventos</span></div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('mCriarEvento')">+ Novo</button>
+        </div>
+        <div class="card" style="margin-bottom:8px"><div class="table-wrap"><table class="data">
+          <thead><tr><th>Evento</th><th>Data</th><th>Local</th><th>Vagas</th><th>Espera</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr><td>Futebol Jovem — Escolinha</td><td>02/04 · 08h</td><td>📍 Estádio Municipal</td><td style="color:var(--red);font-weight:800">30/30</td><td>8</td><td><span class="badge badge-red">Lotado</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('mEditarEvento')">✏️</button><button class="btn btn-danger btn-sm" onclick="delRow(this)">🗑️</button></div></td></tr>
+            <tr><td>Yoga para a 3ª Idade</td><td>Terças · 09h</td><td>📍 Centro Comunit.</td><td style="color:var(--chart-green);font-weight:800">14/20</td><td>0</td><td><span class="badge badge-green">Ativo</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('mEditarEvento')">✏️</button><button class="btn btn-danger btn-sm" onclick="delRow(this)">🗑️</button></div></td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+
+      <!-- Cultura -->
+      <div class="sec-group" data-sec="Cultura">
+        <div class="sec-hd-row">
+          <div class="sec-hd-left"><span style="font-size:20px">🎭</span><div class="sec-hd-title" style="color:var(--gold)">Secretaria de Cultura</div><span class="badge badge-gold">1 evento</span></div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('mCriarEvento')">+ Novo</button>
+        </div>
+        <div class="card" style="margin-bottom:8px"><div class="table-wrap"><table class="data">
+          <thead><tr><th>Evento</th><th>Data</th><th>Local</th><th>Vagas</th><th>Espera</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr><td>Oficina de Arte e Saúde Mental</td><td>15/04 · 15h</td><td>📍 Centro Cultural</td><td style="color:var(--chart-green);font-weight:800">10/30</td><td>0</td><td><span class="badge badge-green">Ativo</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('mEditarEvento')">✏️</button><button class="btn btn-danger btn-sm" onclick="delRow(this)">🗑️</button></div></td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+    </div>
+
+    <!-- ======== GESTOR: RELATÓRIOS ======== -->
+    <div class="page" id="p-g-relatorios">
+      <div class="section-hd"><div><div class="section-title">Relatórios</div><div class="section-sub">Visualizações, inscrições, comparecimento e alertas</div></div></div>
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-ico">👁️</div><div class="kpi-lbl">Visualizações</div><div class="kpi-val">2.841</div><div class="kpi-sub">este mês</div></div>
+        <div class="kpi-card kpi-green"><div class="kpi-ico">✅</div><div class="kpi-lbl">Inscrições</div><div class="kpi-val">347</div><div class="kpi-sub">12,2% conversão</div></div>
+        <div class="kpi-card kpi-blue"><div class="kpi-ico">🏃</div><div class="kpi-lbl">Comparecimento</div><div class="kpi-val">78%</div><div class="kpi-sub">média geral</div></div>
+        <div class="kpi-card kpi-red"><div class="kpi-ico">⚠️</div><div class="kpi-lbl">Alertas ativos</div><div class="kpi-val">3</div><div class="kpi-sub">baixa conversão</div></div>
+      </div>
+      <div class="alert-box danger"><div class="alert-ico">🚨</div><div><div class="alert-ttl">Alta visualização sem inscrição — Oficina de Arte e Saúde Mental</div><div class="alert-sub">320 visualizações · apenas 10 inscrições (3,1%) · Verifique barreiras de acesso ou reforce a divulgação</div></div></div>
+      <div class="alert-box warn"><div class="alert-ico">⚠️</div><div><div class="alert-ttl">Baixo comparecimento — Roda de Conversa Saúde Mental</div><div class="alert-sub">18 inscrições · apenas 9 presentes (50%) · Considere reforçar as notificações de 48h</div></div></div>
+      <div class="card" style="margin-bottom:16px">
+        <div style="padding:16px 18px;border-bottom:1px solid var(--border)"><div style="font-family:var(--display);font-size:15px;font-weight:800">Visualizações × Inscrições × Presença</div></div>
+        <div style="padding:18px">
+          <div class="chart-bar-row"><div class="cbr-lbl">Tabagismo</div><div class="cbr-track"><div class="cbr-fill" style="width:60%;background:var(--chart-green)">8</div><div class="cbr-fill" style="width:18%;background:var(--chart-teal)">6</div></div><div class="cbr-num">280 views</div></div>
+          <div class="chart-bar-row"><div class="cbr-lbl">Hipertensão</div><div class="cbr-track"><div class="cbr-fill" style="width:55%;background:var(--chart-green)">12</div><div class="cbr-fill" style="width:15%;background:var(--chart-teal)">10</div></div><div class="cbr-num">420 views</div></div>
+          <div class="chart-bar-row"><div class="cbr-lbl">Diabetes</div><div class="cbr-track"><div class="cbr-fill" style="width:80%;background:var(--orange)">15</div><div class="cbr-fill" style="width:14%;background:var(--chart-teal)">12</div></div><div class="cbr-num">310 views</div></div>
+          <div class="chart-bar-row"><div class="cbr-lbl">Saúde Mental</div><div class="cbr-track"><div class="cbr-fill" style="width:40%;background:var(--chart-green)">18</div><div class="cbr-fill" style="width:10%;background:var(--red)">9</div></div><div class="cbr-num">580 views</div></div>
+          <div class="chart-bar-row"><div class="cbr-lbl">Arte e Saúde</div><div class="cbr-track"><div class="cbr-fill" style="width:8%;background:var(--red)">10</div></div><div class="cbr-num">320 views</div></div>
+          <div class="chart-legend">
+            <div class="cl-item"><div class="cl-dot" style="background:var(--chart-green)"></div>Inscrições</div>
+            <div class="cl-item"><div class="cl-dot" style="background:var(--chart-teal)"></div>Presença</div>
+            <div class="cl-item"><div class="cl-dot" style="background:var(--red)"></div>Baixa conversão</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="padding:16px 18px;border-bottom:1px solid var(--border)"><div style="font-family:var(--display);font-size:15px;font-weight:800">Confirmações de presença (QR Code)</div></div>
+        <div style="padding:8px 18px"><div class="table-wrap"><table class="data">
+          <thead><tr><th>Código</th><th>Cidadão</th><th>Evento</th><th>Presença</th></tr></thead>
+          <tbody>
+            <tr><td>NV-2841-A</td><td>Maria Rosa</td><td>Tabagismo</td><td><span class="badge badge-green">✅ Confirmada</span></td></tr>
+            <tr><td>NV-2842-B</td><td>João Pereira</td><td>Hipertensão</td><td><span class="badge badge-green">✅ Confirmada</span></td></tr>
+            <tr><td>NV-2843-C</td><td>Ana Lima</td><td>Diabetes</td><td><span class="badge badge-red">❌ Ausente</span></td></tr>
+            <tr><td>NV-2844-D</td><td>Carlos Souza</td><td>Caminhada</td><td><span class="badge badge-green">✅ Confirmada</span></td></tr>
+            <tr><td>NV-2845-E</td><td>Luisa Ferreira</td><td>Saúde Mental</td><td><span class="badge badge-gold">⏳ Pendente</span></td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+    </div>
+
+    <!-- ======== GESTOR: LOCAIS ======== -->
+    <div class="page" id="p-g-locais">
+      <div class="section-hd">
+        <div><div class="section-title">Locais Disponíveis</div><div class="section-sub">Espaços em Nova Lima para realização de eventos</div></div>
+        <button class="btn btn-primary" onclick="openModal('mNovoLocal')">+ Cadastrar local</button>
+      </div>
+      <div class="card map-wrap">
+        <iframe src="https://pmnl.maps.arcgis.com/apps/webappviewer/index.html?id=ff761e397b904ad4b164eb8a71cb7d86" title="Mapa de Nova Lima" allowfullscreen></iframe>
+      </div>
+      <div style="font-size:11px;color:var(--text3);text-align:center;margin-top:-12px;margin-bottom:16px">Mapa oficial da Prefeitura de Nova Lima · ArcGIS GeoPNL — Clique no mapa para selecionar um local</div>
+      <div class="locais-grid">
+        <div class="local-card" onclick="selectLocalFromMap(this,'Escola Est. João Felipe da Rocha','R. das Flores, 120 — Centro')"><div class="local-top"><div class="local-ico" style="background:var(--primary-light)">🏫</div><div><div class="local-name">Escola Est. João Felipe da Rocha</div><div class="local-addr">R. das Flores, 120 — Centro</div></div></div><div class="local-foot"><div class="local-cap">🪑 Até 50 pessoas</div><span class="badge badge-green">Disponível</span></div></div>
+        <div class="local-card" onclick="selectLocalFromMap(this,'UBS Centro','Praça Bernardino — Centro')"><div class="local-top"><div class="local-ico" style="background:var(--gold-light)">🏥</div><div><div class="local-name">UBS Centro</div><div class="local-addr">Praça Bernardino — Centro</div></div></div><div class="local-foot"><div class="local-cap">🪑 Até 30 pessoas</div><span class="badge badge-green">Disponível</span></div></div>
+        <div class="local-card" onclick="selectLocalFromMap(this,'Estádio Municipal','Av. Principal — Centro')"><div class="local-top"><div class="local-ico" style="background:var(--accent-blue-lt)">⚽</div><div><div class="local-name">Estádio Municipal</div><div class="local-addr">Av. Principal — Centro</div></div></div><div class="local-foot"><div class="local-cap">🪑 Até 200 pessoas</div><span class="badge badge-gold">Reservado 02/04</span></div></div>
+        <div class="local-card" onclick="selectLocalFromMap(this,'Centro Cultural Municipal','Praça da Liberdade — Vila da Serra')"><div class="local-top"><div class="local-ico" style="background:#f3e5f5">🎭</div><div><div class="local-name">Centro Cultural Municipal</div><div class="local-addr">Praça da Liberdade — Vila da Serra</div></div></div><div class="local-foot"><div class="local-cap">🪑 Até 80 pessoas</div><span class="badge badge-green">Disponível</span></div></div>
+        <div class="local-card" onclick="selectLocalFromMap(this,'Centro Comunitário Jd. Canadá','R. das Acácias, 45 — Jd. Canadá')"><div class="local-top"><div class="local-ico" style="background:var(--orange-light)">🏘️</div><div><div class="local-name">Centro Comunitário Jd. Canadá</div><div class="local-addr">R. das Acácias, 45 — Jd. Canadá</div></div></div><div class="local-foot"><div class="local-cap">🪑 Até 60 pessoas</div><span class="badge badge-green">Disponível</span></div></div>
+        <div class="local-card" onclick="selectLocalFromMap(this,'Parque Municipal','Área central — Centro')"><div class="local-top"><div class="local-ico" style="background:var(--chart-green-lt)">🌳</div><div><div class="local-name">Parque Municipal</div><div class="local-addr">Área central — Centro</div></div></div><div class="local-foot"><div class="local-cap">🪑 Ilimitado (externo)</div><span class="badge badge-green">Disponível</span></div></div>
+      </div>
+    </div>
+
+    <!-- ======== EM BREVE ======== -->
+    <div class="page" id="p-embreve">
+      <div class="soon-banner"><div class="soon-ico">🚀</div><div><div class="soon-ttl">Em breve no NovaVida</div><div class="soon-sub">Estamos desenvolvendo novas funcionalidades para melhorar a experiência da população de Nova Lima.</div></div></div>
+      <div class="soon-grid">
+        <div class="soon-card"><div class="soon-card-ico">📱</div><div class="soon-card-ttl">App Móvel</div><div class="soon-card-sub">App nativo Android e iOS com notificações push.</div></div>
+        <div class="soon-card"><div class="soon-card-ico">🔗</div><div class="soon-card-ttl">Integração UBS</div><div class="soon-card-sub">Conexão com as Unidades Básicas de Saúde via API.</div></div>
+        <div class="soon-card"><div class="soon-card-ico">📊</div><div class="soon-card-ttl">Relatórios avançados</div><div class="soon-card-sub">Indicadores epidemiológicos e adesão por região.</div></div>
+        <div class="soon-card"><div class="soon-card-ico">🗓️</div><div class="soon-card-ttl">Agendamento online</div><div class="soon-card-sub">Marque consultas e exames pela plataforma.</div></div>
+        <div class="soon-card"><div class="soon-card-ico">🗺️</div><div class="soon-card-ttl">Mapa de saúde</div><div class="soon-card-sub">Visualize vulnerabilidades de saúde no território.</div></div>
+        <div class="soon-card"><div class="soon-card-ico">👨‍👩‍👧</div><div class="soon-card-ttl">Perfil familiar</div><div class="soon-card-sub">Gerencie a saúde de toda a família em um cadastro.</div></div>
+        <div class="soon-card"><div class="soon-card-ico">🏆</div><div class="soon-card-ttl">Gamificação</div><div class="soon-card-sub">Pontos e recompensas por participação contínua.</div></div>
+        <div class="soon-card"><div class="soon-card-ico">💬</div><div class="soon-card-ttl">Notif. WhatsApp</div><div class="soon-card-sub">Lembretes automáticos via WhatsApp Business.</div></div>
+        <div class="soon-card"><div class="soon-card-ico">📡</div><div class="soon-card-ttl">Expansão regional</div><div class="soon-card-sub">Plataforma para outros municípios da RMBH.</div></div>
+      </div>
+    </div>
+
+  </div><!-- /app-body -->
+  <div class="mob-nav"><div class="mob-nav-inner" id="mobNavInner"></div></div>
+</div><!-- /app -->
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer" style="display:none">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><div class="footer-logo">Prefeitura Municipal de Nova Lima</div><div class="footer-addr">Praça Bernardino de Lima, 80<br>Nova Lima, MG · CEP 34.000-279<br>Tel: (31) 3180-5760<br>CNPJ: 22.934.889/0001-17</div></div>
+      <div><div class="footer-col-h">Prefeitura</div><a class="footer-lnk" href="#">Início</a><a class="footer-lnk" href="#">Secretarias</a><a class="footer-lnk" href="#">Transparência</a><a class="footer-lnk" href="#">Ouvidoria</a></div>
+      <div><div class="footer-col-h">Cidadão</div><a class="footer-lnk" href="#">Serviços</a><a class="footer-lnk" href="#">Leis Municipais</a><a class="footer-lnk" href="#">Publicações</a><a class="footer-lnk" href="#">Canais</a></div>
+      <div><div class="footer-col-h">NovaVida</div><a class="footer-lnk" href="#">Política de Privacidade</a><a class="footer-lnk" href="#">Termos de Uso</a><a class="footer-lnk" href="#">LGPD</a><a class="footer-lnk" href="#">Acessibilidade</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Prefeitura de Nova Lima — Todos os direitos reservados</span><span>NovaVida v1.1 · MVP</span></div>
+  </div>
+</footer>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- INSCRIÇÃO -->
+<div class="modal-overlay" id="mInscricao" onclick="if(event.target===this)closeModal('mInscricao')">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title" id="mInscricaoTitle">Inscrição em evento</div><button class="modal-close" onclick="closeModal('mInscricao')">✕</button></div>
+    <div class="modal-body">
+      <div id="mEvInfo" style="background:var(--primary-light);border:1px solid var(--primary-mid);border-radius:var(--r);padding:14px;margin-bottom:16px"></div>
+      <!-- Mapa do local -->
+      <div id="mEvMapSection" style="display:none;margin-bottom:14px">
+        <div style="font-size:11px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">📍 Local no mapa</div>
+        <div class="map-wrap" style="margin-bottom:0">
+          <iframe id="mEvMapIframe" src="https://pmnl.maps.arcgis.com/apps/webappviewer/index.html?id=ff761e397b904ad4b164eb8a71cb7d86" style="height:200px"></iframe>
+        </div>
+      </div>
+      <div id="mChildInfo" style="display:none;background:var(--gold-light);border:1px solid #fcd34d;border-radius:var(--r-sm);padding:12px;margin-bottom:14px;font-size:12px;color:var(--gold)">👶 Este evento é para crianças. Preencha os dados do responsável e da criança.</div>
+      <div id="mChildFields" style="display:none">
+        <div style="font-size:11px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Dados do responsável</div>
+        <div class="form-row"><div class="form-g"><label class="form-label">Nome</label><input class="form-input" value="Maria Rosa Santos"></div><div class="form-g"><label class="form-label">CPF</label><input class="form-input" value="123.456.789-00"></div></div>
+        <div style="font-size:11px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin:12px 0 8px">Dados da criança</div>
+        <div class="form-row"><div class="form-g"><label class="form-label">Nome da criança</label><input class="form-input" placeholder="Nome completo"></div><div class="form-g"><label class="form-label">Nascimento</label><input class="form-input" type="date"></div></div>
+      </div>
+      <div id="mAdultFields">
+        <div class="form-row"><div class="form-g"><label class="form-label">Nome completo</label><input class="form-input" value="Maria Rosa Santos"></div><div class="form-g"><label class="form-label">CPF</label><input class="form-input" value="123.456.789-00"></div></div>
+        <div class="form-row"><div class="form-g"><label class="form-label">WhatsApp</label><input class="form-input" value="(31) 98765-4321"></div><div class="form-g"><label class="form-label">Bairro</label><select class="form-input"><option>Centro</option><option>Jd. Canadá</option><option>Vila da Serra</option><option>Vera Cruz</option></select></div></div>
+      </div>
+      <div style="background:var(--gray-50);border-radius:var(--r-sm);padding:10px 12px;font-size:11px;color:var(--text3);margin-top:4px">🔔 Você receberá uma notificação de lembrete <strong>48h antes do evento</strong> via WhatsApp.</div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('mInscricao')">Cancelar</button><button class="btn btn-primary" onclick="confirmInscricao()">Confirmar inscrição</button></div>
+  </div>
+</div>
+
+<!-- LISTA DE ESPERA -->
+<div class="modal-overlay" id="mEspera" onclick="if(event.target===this)closeModal('mEspera')">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Lista de Espera</div><button class="modal-close" onclick="closeModal('mEspera')">✕</button></div>
+    <div class="modal-body">
+      <div style="background:var(--red-light);border:1px solid #fca5a5;border-radius:var(--r);padding:14px;margin-bottom:16px">
+        <div style="font-weight:800;font-size:14px;color:var(--red)" id="mEsperaTitle">Evento lotado</div>
+        <div style="font-size:12px;color:#b91c1c;margin-top:4px">Inscreva-se na lista de espera para ser notificado caso surja uma vaga.</div>
+      </div>
+      <div class="form-row"><div class="form-g"><label class="form-label">Nome</label><input class="form-input" value="Maria Rosa Santos"></div><div class="form-g"><label class="form-label">WhatsApp</label><input class="form-input" value="(31) 98765-4321"></div></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('mEspera')">Cancelar</button><button class="btn btn-danger" onclick="confirmEspera()">Entrar na lista de espera</button></div>
+  </div>
+</div>
+
+<!-- CRIAR EVENTO -->
+<div class="modal-overlay" id="mCriarEvento" onclick="if(event.target===this)closeModal('mCriarEvento')">
+  <div class="modal modal-lg">
+    <div class="modal-hd"><div class="modal-title">Criar novo evento</div><button class="modal-close" onclick="closeModal('mCriarEvento')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-g"><label class="form-label">Secretaria</label><select class="form-input" id="novoSec"><option>Saúde</option><option>Esporte</option><option>Cultura</option><option>Educação</option><option>Assistência Social</option></select></div>
+        <div class="form-g"><label class="form-label">Faixa etária</label><select class="form-input"><option>Todos</option><option>Crianças (0–12)</option><option>Adolescentes (13–17)</option><option>Adultos (18–59)</option><option>Idosos (60+)</option></select></div>
+      </div>
+      <div class="form-g"><label class="form-label">Nome do evento</label><input class="form-input" id="novoNome" placeholder="Ex: Grupo de Controle do Tabagismo"></div>
+      <div class="form-row">
+        <div class="form-g"><label class="form-label">Data</label><input class="form-input" type="date" id="novoData"></div>
+        <div class="form-g"><label class="form-label">Horário</label><input class="form-input" type="time" id="novoHora"></div>
+      </div>
+
+      <!-- Local via Mapa -->
+      <div class="form-g">
+        <label class="form-label">📍 Local — selecione pelo Mapa GeoPNL</label>
+        <div id="localSelecionado" class="map-selected" style="display:none">📍 <span id="localSelecionadoTxt"></span></div>
+        <div class="map-picker">
+          <iframe src="https://pmnl.maps.arcgis.com/apps/webappviewer/index.html?id=ff761e397b904ad4b164eb8a71cb7d86" title="Selecionar local no mapa"></iframe>
+        </div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:6px">Ou selecione um local cadastrado:</div>
+        <select class="form-input" id="novoLocal" onchange="onLocalSelect(this)">
+          <option value="">— Selecione um local —</option>
+          <option value="Escola Est. João Felipe da Rocha">Escola Est. João Felipe da Rocha</option>
+          <option value="UBS Centro">UBS Centro</option>
+          <option value="Estádio Municipal">Estádio Municipal</option>
+          <option value="Centro Cultural Municipal">Centro Cultural Municipal</option>
+          <option value="Centro Comunitário Jd. Canadá">Centro Comunitário Jd. Canadá</option>
+          <option value="Parque Municipal">Parque Municipal</option>
+          <option value="CAPS Nova Lima">CAPS Nova Lima</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-g"><label class="form-label">Vagas</label><input class="form-input" type="number" id="novoVagas" placeholder="Ex: 20"></div>
+        <div class="form-g"><label class="form-label">Recorrência</label><select class="form-input"><option>Único</option><option>Semanal</option><option>Quinzenal</option><option>Mensal</option></select></div>
+      </div>
+      <div class="form-g"><label class="form-label">Descrição</label><textarea class="form-input" id="novoDesc" placeholder="Descreva o evento..."></textarea></div>
+      <div class="form-g">
+        <label class="form-label">Arte do evento</label>
+        <div class="upload-zone" id="uploadZone" onclick="simUpload()"><div class="upload-ico">🖼️</div><div class="upload-txt">Clique para enviar a arte</div><div class="upload-sub">PNG, JPG · 800×600px recomendado</div></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('mCriarEvento')">Cancelar</button><button class="btn btn-primary" onclick="criarEvento()">✓ Publicar evento</button></div>
+  </div>
+</div>
+
+<!-- EDITAR EVENTO -->
+<div class="modal-overlay" id="mEditarEvento" onclick="if(event.target===this)closeModal('mEditarEvento')">
+  <div class="modal modal-lg">
+    <div class="modal-hd"><div class="modal-title">Editar evento</div><button class="modal-close" onclick="closeModal('mEditarEvento')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-g"><label class="form-label">Nome do evento</label><input class="form-input" value="Grupo de Controle do Tabagismo"></div>
+      <div class="form-row"><div class="form-g"><label class="form-label">Data</label><input class="form-input" type="date" value="2026-03-30"></div><div class="form-g"><label class="form-label">Horário</label><input class="form-input" type="time" value="09:00"></div></div>
+      <div class="form-g"><label class="form-label">Local</label><select class="form-input"><option>Escola Est. João Felipe da Rocha</option></select></div>
+      <div class="form-g"><label class="form-label">Vagas</label><input class="form-input" type="number" value="10"></div>
+      <div class="form-g"><label class="form-label">Descrição</label><textarea class="form-input">Grupo terapêutico para controle e abandono do tabagismo.</textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger" style="margin-right:auto" onclick="closeModal('mEditarEvento');showToast('Evento removido.','warn')">🗑️ Remover</button>
+      <button class="btn btn-ghost" onclick="closeModal('mEditarEvento')">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('mEditarEvento');showToast('Evento atualizado!','success')">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOVO LOCAL -->
+<div class="modal-overlay" id="mNovoLocal" onclick="if(event.target===this)closeModal('mNovoLocal')">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Cadastrar local</div><button class="modal-close" onclick="closeModal('mNovoLocal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-g"><label class="form-label">Nome do local</label><input class="form-input" placeholder="Ex: Centro Comunitário Alphaville"></div>
+      <div class="form-g"><label class="form-label">Endereço</label><input class="form-input" placeholder="Rua, número, bairro"></div>
+      <div class="form-row"><div class="form-g"><label class="form-label">Bairro</label><select class="form-input"><option>Centro</option><option>Jd. Canadá</option><option>Vila da Serra</option><option>Alphaville</option><option>Vera Cruz</option></select></div><div class="form-g"><label class="form-label">Capacidade</label><input class="form-input" type="number" placeholder="50"></div></div>
+      <div class="form-g"><label class="form-label">Localização no mapa</label>
+        <div class="map-picker"><iframe src="https://pmnl.maps.arcgis.com/apps/webappviewer/index.html?id=ff761e397b904ad4b164eb8a71cb7d86" title="Marcar local no mapa"></iframe></div>
+      </div>
+      <div class="form-g"><label class="form-label">Tipo</label><select class="form-input"><option>Escola</option><option>UBS / Unidade de Saúde</option><option>Espaço esportivo</option><option>Centro cultural</option><option>Centro comunitário</option><option>Parque / Área verde</option></select></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('mNovoLocal')">Cancelar</button><button class="btn btn-primary" onclick="closeModal('mNovoLocal');showToast('Local cadastrado!','success')">Cadastrar</button></div>
+  </div>
+</div>
+
+<!-- APROVAR BIOIMPEDÂNCIA -->
+<div class="modal-overlay" id="mAprovarBio" onclick="if(event.target===this)closeModal('mAprovarBio')">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">⚕️ Aprovar Bioimpedância</div><button class="modal-close" onclick="closeModal('mAprovarBio')">✕</button></div>
+    <div class="modal-body">
+      <div style="background:var(--accent-pink-lt);border:1px solid #f9c8e5;border-radius:var(--r);padding:14px;margin-bottom:16px">
+        <div style="font-weight:800;font-size:14px;color:var(--accent-pink)">Maria Rosa Santos</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">BIO-2026-0047 · Preferência: Manhã · Presencial · Enviado em 22/03/2026</div>
+      </div>
+      <div class="form-row"><div class="form-g"><label class="form-label">Data confirmada</label><input class="form-input" type="date"></div><div class="form-g"><label class="form-label">Horário confirmado</label><input class="form-input" type="time"></div></div>
+      <div class="form-g"><label class="form-label">Modalidade</label>
+        <div style="display:flex;gap:8px">
+          <label style="flex:1;display:flex;align-items:center;gap:6px;background:white;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;cursor:pointer;font-size:12px;font-weight:700"><input type="radio" name="bioConfMod" value="presencial" checked style="accent-color:var(--accent-pink)"> 🏥 Presencial</label>
+          <label style="flex:1;display:flex;align-items:center;gap:6px;background:white;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;cursor:pointer;font-size:12px;font-weight:700"><input type="radio" name="bioConfMod" value="online" style="accent-color:var(--accent-pink)"> 💻 Online</label>
+        </div>
+      </div>
+      <div class="form-g"><label class="form-label">Local</label><select class="form-input"><option>UBS Centro</option><option>UBS Vera Cruz</option><option>UBS Jd. Canadá</option><option>CAPS Nova Lima</option></select></div>
+      <div class="form-g"><label class="form-label">Observações para o cidadão</label><textarea class="form-input" placeholder="Ex: Venha em jejum de 4h, traga documento com foto..."></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('mAprovarBio')">Cancelar</button>
+      <button class="btn btn-pink" onclick="aprovarBio()">✓ Confirmar agendamento</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ <span id="toastMsg"></span></div>
+
+<script>
+// ===== STATE =====
+let role = null;
+let calY = 2026, calM = 3;
+let enrolledEvents = [];
+let currentEnrollingEvent = null;
+
+const MES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const CAL_EV = {
+  '2026-3-2': [{t:'Futebol Jovem',c:'cel-esporte'}],
+  '2026-3-5': [{t:'Hipertensão',c:'cel-saude'}],
+  '2026-3-8': [{t:'Diabetes',c:'cel-saude'}],
+  '2026-3-12':[{t:'Saúde Mental',c:'cel-saude'}],
+  '2026-3-15':[{t:'Arte e Saúde',c:'cel-cultura'}],
+  '2026-3-30':[{t:'Tabagismo',c:'cel-saude'}],
+};
+
+// ===== EVENTS DATA =====
+let eventsData = [
+  {id:1, nome:'Grupo de Controle do Tabagismo', data:'30/03/2026', hora:'09h00', local:'Escola Est. João Felipe da Rocha', bairro:'Centro', faixa:'Adultos (18+)', vagas:10, cur:8, sec:'Saúde', emoji:'🚭', grad:'linear-gradient(135deg,#2d1b69,#5b4bc4)', badge:'badge-purple', label:'🏥 Saúde'},
+  {id:2, nome:'Grupo Controle da Hipertensão', data:'05/04/2026', hora:'10h00', local:'UBS Centro', bairro:'Centro', faixa:'Adultos e Idosos (18+)', vagas:20, cur:12, sec:'Saúde', emoji:'❤️', grad:'linear-gradient(135deg,#6d1a1a,#c0392b)', badge:'badge-purple', label:'🏥 Saúde'},
+  {id:3, nome:'Grupo Terapêutico — Diabetes', data:'08/04/2026', hora:'14h00', local:'Centro de Saúde Vera Cruz', bairro:'Vera Cruz', faixa:'Adultos (18+)', vagas:15, cur:15, sec:'Saúde', emoji:'🩸', grad:'linear-gradient(135deg,#1a4a6e,#2980b9)', badge:'badge-purple', label:'🏥 Saúde', lotado:true},
+  {id:4, nome:'Roda de Conversa — Saúde Mental', data:'12/04/2026', hora:'09h00', local:'CAPS Nova Lima', bairro:'Jd. Canadá', faixa:'Adultos (18+)', vagas:25, cur:18, sec:'Saúde', emoji:'🧠', grad:'linear-gradient(135deg,#4a1a6e,#8e44ad)', badge:'badge-purple', label:'🏥 Saúde'},
+  {id:5, nome:'Futebol Jovem — Escolinha Municipal', data:'02/04/2026', hora:'08h00', local:'Estádio Municipal', bairro:'Centro', faixa:'Crianças (6–12 anos)', vagas:30, cur:30, sec:'Esporte', emoji:'⚽', grad:'linear-gradient(135deg,#1a3a6e,#2563eb)', badge:'badge-blue', label:'⚽ Esporte', lotado:true, crianca:true},
+  {id:6, nome:'Oficina de Arte e Saúde Mental', data:'15/04/2026', hora:'15h00', local:'Centro Cultural Municipal', bairro:'Vila da Serra', faixa:'Todos', vagas:30, cur:10, sec:'Cultura', emoji:'🎨', grad:'linear-gradient(135deg,#6e4a1a,#d4a017)', badge:'badge-gold', label:'🎭 Cultura'},
+];
+
+// ===== LGPD =====
+function acceptAll() {
+  ['c1','c2','c3','c4'].forEach(id => {
+    document.getElementById(id).checked = true;
+  });
+  showToast('Todos os termos aceitos!', 'success');
+}
+function acceptLGPD(){
+  const ok = ['c1','c2','c3','c4'].every(i => document.getElementById(i).checked);
+  if(!ok){ showToast('Aceite todos os consentimentos para continuar.','warn'); return; }
+  document.getElementById('lgpdOverlay').style.display = 'none';
+}
+
+// ===== LOGIN =====
+function switchTab(t, btn){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('fCidadao').style.display = t==='cidadao' ? 'block' : 'none';
+  document.getElementById('fGestor').style.display = t==='gestor' ? 'block' : 'none';
+}
+function triggerLogin(t){
+  document.getElementById('lgpdOverlay').style.display = 'flex';
+  if(t==='gestor') switchTab('gestor', document.getElementById('tabG'));
+}
+function login(r){
+  role = r;
+  document.getElementById('screenLogin').classList.remove('active');
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('footer').style.display = 'block';
+  buildNav();
+  buildCalendar();
+  renderEvents();
+  if(r==='cidadao') goPage('p-eventos');
+  else goPage('p-g-eventos');
+}
+function logout(){
+  role = null;
+  enrolledEvents = [];
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('footer').style.display = 'none';
+  document.getElementById('screenLogin').classList.add('active');
+  document.getElementById('desktopNav').innerHTML = '';
+  document.getElementById('headerUserArea').innerHTML = `<div style="display:flex;gap:8px"><button class="hnav-btn" onclick="triggerLogin('cidadao')">Cidadão</button><button class="hnav-btn" style="background:rgba(255,255,255,.15)" onclick="triggerLogin('gestor')">Gestor</button></div>`;
+}
+
+// ===== NAV =====
+const CNAV = [
+  {id:'p-eventos', label:'Eventos', ico:'📅'},
+  {id:'p-bioimpedancia', label:'Bioimpedância', ico:'⚕️'},
+  {id:'p-calendario', label:'Calendário', ico:'🗓️'},
+  {id:'p-progresso', label:'Progresso', ico:'📊'},
+  {id:'p-notif', label:'Notificações', ico:'🔔'},
+  {id:'p-embreve', label:'Em breve', ico:'🚀'},
+];
+const GNAV = [
+  {id:'p-g-eventos', label:'Eventos', ico:'📋'},
+  {id:'p-g-relatorios', label:'Relatórios', ico:'📊'},
+  {id:'p-g-locais', label:'Locais', ico:'📍'},
+  {id:'p-embreve', label:'Em breve', ico:'🚀'},
+];
+function buildNav(){
+  const nav = role==='cidadao' ? CNAV : GNAV;
+  document.getElementById('subNavInner').innerHTML = nav.map(n =>
+    `<button class="snav-btn" onclick="goPage('${n.id}')" data-page="${n.id}"><span class="nav-icon">${n.ico}</span>${n.label}</button>`
+  ).join('');
+  document.getElementById('mobNavInner').innerHTML = nav.map(n =>
+    `<button class="mob-nav-btn" onclick="goPage('${n.id}')" data-page="${n.id}"><span class="mn-icon">${n.ico}</span>${n.label}</button>`
+  ).join('');
+  const name = role==='cidadao' ? 'Maria Rosa' : 'Gestor Nova Lima';
+  const ini = role==='cidadao' ? 'MR' : 'GS';
+  document.getElementById('headerUserArea').innerHTML = `
+    <div class="header-user">
+      <div class="user-avatar">${ini}</div>
+      <div class="user-info"><div class="user-name">${name}</div><div class="user-role">${role==='cidadao'?'Cidadã':'Gestor Municipal'}</div></div>
+      <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>`;
+}
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const p = document.getElementById(id);
+  if(p) p.classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(b => {
+    b.classList.toggle('active', b.dataset.page===id);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ===== RENDER EVENTS =====
+function renderEvents(){
+  const grid = document.getElementById('eventsGrid');
+  if(!grid) return;
+  grid.innerHTML = eventsData.map(ev => {
+    const enrolled = enrolledEvents.includes(ev.id);
+    const spotsLeft = ev.vagas - ev.cur;
+    let tagHtml = '';
+    if(ev.lotado) tagHtml = `<span class="ev-full-tag">LOTADO</span>`;
+    else if(enrolled) tagHtml = `<span class="ev-enrolled-tag">✓ INSCRITO</span>`;
+    let btnHtml = '';
+    if(ev.lotado) btnHtml = `<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openWaiting(${ev.id})">Lista de espera</button>`;
+    else if(enrolled) btnHtml = `<button class="btn btn-sm" style="background:var(--chart-green-lt);color:var(--chart-green);border:1px solid #86efac" onclick="event.stopPropagation();cancelEnroll(${ev.id})">✓ Inscrito</button>`;
+    else btnHtml = `<button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openInscricao(${ev.id})">Inscrever-se</button>`;
+    return `
+    <div class="card ev-card" onclick="openInscricao(${ev.id})">
+      <div class="ev-art">
+        <div class="ev-art-bg" style="background:${ev.grad}"></div>
+        <div class="ev-art-emoji">${ev.emoji}</div>
+        <span class="ev-sec-tag"><span class="badge ${ev.badge}">${ev.label}</span></span>
+        ${tagHtml}
+      </div>
+      <div class="ev-body">
+        <div class="ev-title">${ev.nome}</div>
+        <div class="ev-meta">📅 ${ev.data} · ${ev.hora}<br>📍 ${ev.local} — ${ev.bairro}<br>👥 ${ev.faixa}</div>
+        <div class="ev-foot">
+          <span class="ev-spots${ev.lotado?' full':enrolled?' enrolled':''}">
+            ${ev.lotado ? '⛔ Lotado' : enrolled ? '✓ Inscrito' : `🪑 ${spotsLeft} vagas`}
+          </span>
+          ${btnHtml}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function updateEnrolledSection(){
+  const sec = document.getElementById('enrolledSection');
+  const items = document.getElementById('enrolledItems');
+  if(!enrolledEvents.length){ sec.style.display='none'; return; }
+  sec.style.display = 'block';
+  items.innerHTML = enrolledEvents.map(id => {
+    const ev = eventsData.find(e => e.id===id);
+    if(!ev) return '';
+    return `<div class="enrolled-item"><span class="enrolled-ico">${ev.emoji}</span><span class="enrolled-name">${ev.nome}</span><span class="enrolled-date">📅 ${ev.data}</span></div>`;
+  }).join('');
+}
+
+// ===== CHIPS =====
+function chipSel(el, group, val){
+  el.closest('.chip-scroll').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+function secFilter(btn, sec){
+  document.querySelectorAll('.sec-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.sec-group').forEach(g => {
+    g.style.display = (sec==='all' || g.dataset.sec===sec) ? 'block' : 'none';
+  });
+}
+
+// ===== CALENDAR =====
+function buildCalendar(){
+  const el = document.getElementById('calLabel');
+  if(!el) return;
+  el.textContent = MES[calM] + ' ' + calY;
+  const cells = document.getElementById('calCells');
+  if(!cells) return;
+  cells.innerHTML = '';
+  const first = new Date(calY, calM, 1).getDay();
+  const days = new Date(calY, calM+1, 0).getDate();
+  const prevDays = new Date(calY, calM, 0).getDate();
+  const now = new Date(); const isCur = now.getMonth()===calM && now.getFullYear()===calY;
+  for(let i=0; i<first; i++){
+    const d = prevDays-first+i+1;
+    cells.innerHTML += `<div class="cal-day other"><div class="cal-dn">${d}</div></div>`;
+  }
+  for(let d=1; d<=days; d++){
+    const isT = isCur && d===now.getDate();
+    const key = `${calY}-${calM}-${d}`;
+    const evs = (CAL_EV[key]||[]).map(e => `<div class="cal-ev ${e.c}">${e.t}</div>`).join('');
+    cells.innerHTML += `<div class="cal-day${isT?' today':''}"><div class="cal-dn">${d}</div>${evs}</div>`;
+  }
+  const rem = 42-first-days;
+  for(let d=1; d<=rem; d++) cells.innerHTML += `<div class="cal-day other"><div class="cal-dn">${d}</div></div>`;
+}
+function calNav(dir){
+  calM += dir;
+  if(calM>11){calM=0;calY++;}
+  if(calM<0){calM=11;calY--;}
+  buildCalendar();
+}
+
+// ===== MODALS =====
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function openInscricao(idOrObj){
+  let ev;
+  if(typeof idOrObj === 'number') ev = eventsData.find(e => e.id===idOrObj);
+  else ev = idOrObj;
+  if(!ev) return;
+  currentEnrollingEvent = ev;
+
+  if(ev.lotado){ openWaiting(ev.id); return; }
+  if(enrolledEvents.includes(ev.id)){
+    showToast('Você já está inscrito neste evento!');
+    return;
+  }
+
+  document.getElementById('mInscricaoTitle').textContent = 'Inscrição — ' + ev.nome;
+  document.getElementById('mEvInfo').innerHTML = `
+    <div style="font-family:var(--display);font-size:14px;font-weight:800">${ev.nome}</div>
+    <div style="font-size:12px;color:var(--text2);margin-top:4px">📅 ${ev.data} · ${ev.hora} &nbsp;|&nbsp; 📍 ${ev.local} — ${ev.bairro}</div>
+    <div style="font-size:12px;color:var(--text3);margin-top:2px">👥 ${ev.faixa} &nbsp;|&nbsp; 🪑 ${ev.vagas-ev.cur} vagas restantes</div>`;
+
+  // Show map
+  document.getElementById('mEvMapSection').style.display = 'block';
+
+  const isChild = ev.crianca||false;
+  document.getElementById('mChildInfo').style.display = isChild?'block':'none';
+  document.getElementById('mChildFields').style.display = isChild?'block':'none';
+  document.getElementById('mAdultFields').style.display = isChild?'none':'block';
+  openModal('mInscricao');
+}
+
+function openWaiting(id){
+  const ev = eventsData.find(e => e.id===id);
+  if(ev) document.getElementById('mEsperaTitle').textContent = ev.nome + ' — Lotado';
+  openModal('mEspera');
+}
+
+function confirmInscricao(){
+  closeModal('mInscricao');
+  if(currentEnrollingEvent && !enrolledEvents.includes(currentEnrollingEvent.id)){
+    enrolledEvents.push(currentEnrollingEvent.id);
+    currentEnrollingEvent.cur = Math.min(currentEnrollingEvent.cur+1, currentEnrollingEvent.vagas);
+    renderEvents();
+    updateEnrolledSection();
+    // Add notification
+    const notifList = document.getElementById('notifList');
+    if(notifList){
+      const d = notifList.querySelector('div');
+      const newNotif = document.createElement('div');
+      newNotif.className = 'notif-item';
+      newNotif.innerHTML = `<div class="notif-dot unread"></div><div><div class="notif-txt">✅ Inscrição confirmada: <strong>${currentEnrollingEvent.nome}</strong></div><div class="notif-time">Agora mesmo</div></div>`;
+      d.insertBefore(newNotif, d.firstChild);
+    }
+    showToast('Inscrição confirmada! Lembrete 48h antes por WhatsApp.', 'success');
+  }
+  currentEnrollingEvent = null;
+}
+
+function cancelEnroll(id){
+  enrolledEvents = enrolledEvents.filter(e => e!==id);
+  const ev = eventsData.find(e => e.id===id);
+  if(ev) ev.cur = Math.max(0, ev.cur-1);
+  renderEvents();
+  updateEnrolledSection();
+  showToast('Inscrição cancelada.', 'warn');
+}
+
+function confirmEspera(){ closeModal('mEspera'); showToast('Você entrou na lista de espera!'); }
+
+// ===== CRIAR EVENTO =====
+function onLocalSelect(sel){
+  const v = sel.value;
+  if(v){
+    document.getElementById('localSelecionado').style.display = 'flex';
+    document.getElementById('localSelecionadoTxt').textContent = v + ' (selecionado via lista)';
+  } else {
+    document.getElementById('localSelecionado').style.display = 'none';
+  }
+}
+
+function selectLocalFromMap(card, nome, addr){
+  document.querySelectorAll('.local-card').forEach(c => c.style.border='1px solid var(--border)');
+  card.style.border = '2px solid var(--primary-mid)';
+  showToast('Local selecionado: ' + nome, 'success');
+}
+
+function criarEvento(){
+  const nome = document.getElementById('novoNome').value.trim();
+  const data = document.getElementById('novoData').value;
+  const hora = document.getElementById('novoHora').value;
+  const local = document.getElementById('novoLocal').value;
+  const vagas = parseInt(document.getElementById('novoVagas').value) || 20;
+  const sec = document.getElementById('novoSec').value;
+
+  if(!nome){ showToast('Preencha o nome do evento.','warn'); return; }
+
+  const emojis = {Saúde:'🏥',Esporte:'⚽',Cultura:'🎭',Educação:'📚','Assistência Social':'🤝'};
+  const grads = {Saúde:'linear-gradient(135deg,#2d1b69,#5b4bc4)',Esporte:'linear-gradient(135deg,#1a3a6e,#2563eb)',Cultura:'linear-gradient(135deg,#6e4a1a,#d4a017)',Educação:'linear-gradient(135deg,#1a5230,#3a8c54)','Assistência Social':'linear-gradient(135deg,#6d1a1a,#c0392b)'};
+  const badges = {Saúde:'badge-purple',Esporte:'badge-blue',Cultura:'badge-gold',Educação:'badge-green','Assistência Social':'badge-orange'};
+  const labels = {Saúde:'🏥 Saúde',Esporte:'⚽ Esporte',Cultura:'🎭 Cultura',Educação:'📚 Educação','Assistência Social':'🤝 Social'};
+
+  const novoEv = {
+    id: Date.now(),
+    nome, sec,
+    data: data ? data.split('-').reverse().join('/') : '--/--/----',
+    hora: hora || '--h--',
+    local: local || 'A definir',
+    bairro: 'Nova Lima',
+    faixa: 'Todos',
+    vagas, cur: 0,
+    emoji: emojis[sec]||'📌',
+    grad: grads[sec]||'linear-gradient(135deg,#2d1b69,#5b4bc4)',
+    badge: badges[sec]||'badge-purple',
+    label: labels[sec]||sec
+  };
+
+  eventsData.unshift(novoEv);
+  renderEvents();
+
+  // Add to manager table
+  const tbody = document.getElementById('saudeTbody');
+  if(tbody && sec==='Saúde'){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${nome}</td><td>${novoEv.data} · ${hora}</td><td>📍 ${local||'A definir'}</td><td style="color:var(--chart-green);font-weight:800">0/${vagas}</td><td>0</td><td><span class="badge badge-green">Ativo</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openModal('mEditarEvento')">✏️</button><button class="btn btn-danger btn-sm" onclick="delRow(this)">🗑️</button></div></td>`;
+    tbody.insertBefore(tr, tbody.firstChild);
+    const badge = document.getElementById('saudeBadge');
+    if(badge){
+      const count = tbody.querySelectorAll('tr').length;
+      badge.textContent = count + ' evento' + (count!==1?'s':'');
+    }
+  }
+
+  closeModal('mCriarEvento');
+  showToast('Evento "' + nome + '" publicado!', 'success');
+
+  // Reset form
+  document.getElementById('novoNome').value='';
+  document.getElementById('novoData').value='';
+  document.getElementById('novoHora').value='';
+  document.getElementById('novoVagas').value='';
+  document.getElementById('novoDesc').value='';
+  document.getElementById('novoLocal').value='';
+  document.getElementById('localSelecionado').style.display='none';
+}
+
+function delRow(btn){
+  if(confirm('Remover este evento?')){
+    const tr = btn.closest('tr');
+    tr.style.opacity='.35'; tr.style.textDecoration='line-through';
+    showToast('Evento removido.','warn');
+  }
+}
+
+function simUpload(){
+  const z = document.getElementById('uploadZone');
+  z.innerHTML='<div class="upload-preview">🖼️</div><div style="font-size:12px;color:var(--primary);font-weight:700;margin-top:8px">Arte carregada com sucesso!</div>';
+}
+
+// ===== BIOIMPEDÂNCIA =====
+let bioCurrentStep = 1;
+function bioNext(step){
+  document.getElementById('bioStep'+bioCurrentStep).classList.remove('active');
+  bioCurrentStep = step;
+  document.getElementById('bioStep'+step).classList.add('active');
+  document.querySelectorAll('.bio-step-item').forEach(item => {
+    const s = parseInt(item.dataset.step);
+    item.classList.remove('active','done');
+    if(s < step) item.classList.add('done');
+    else if(s === step) item.classList.add('active');
+  });
+}
+function bioSubmit(){
+  bioNext(4);
+  showToast('Solicitação de bioimpedância enviada!','success');
+}
+function aprovarBio(){
+  closeModal('mAprovarBio');
+  showToast('Bioimpedância aprovada! Cidadão será notificado.','success');
+}
+
+// ===== TOAST =====
+function showToast(msg, type=''){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.className = 'toast' + (type==='warn'?' warn':type==='success'?' success':'');
+  void t.offsetWidth;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+</script>
+</body>
+</html>
